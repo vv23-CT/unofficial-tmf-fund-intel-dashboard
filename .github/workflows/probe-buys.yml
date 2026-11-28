@@ -1,6 +1,7 @@
 name: "One-time probe - desk purchases"
 on:
-  workflow_dispatch:
+  push:
+    branches: [probe-buys]
 permissions:
   contents: write
 jobs:
