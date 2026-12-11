@@ -1,7 +1,7 @@
 {
  "version": 2,
- "week": 7,
- "bell_utc": "2026-12-11T20:00:00Z",
+ "week": 8,
+ "bell_utc": "2026-12-18T20:00:00Z",
  "updated_utc": "2026-11-02T11:50:00Z",
  "funds": [
   {
@@ -951,6 +951,73 @@
   }
  ],
  "updates": [
+  {
+   "date": "Dec 11",
+   "title": "Week 7 bell",
+   "when": "Fri, Dec 11, 3:00 PM ET",
+   "prev_week": 6,
+   "rows": [
+    {
+     "fund": "ARGON",
+     "backed": [
+      "NVDA 15.37%",
+      "GLD 14.75%"
+     ],
+     "voted": 31,
+     "change": "same as Week 6",
+     "added": [],
+     "dropped": []
+    },
+    {
+     "fund": "BOGLE",
+     "backed": [
+      "NVDA 11.73%",
+      "STONKBROKER 11.6%",
+      "GLD 9.76%",
+      "APE 6.6%"
+     ],
+     "voted": 25,
+     "change": "same as Week 6",
+     "added": [],
+     "dropped": []
+    },
+    {
+     "fund": "SMAUG",
+     "backed": [
+      "QQQ 20.49%"
+     ],
+     "voted": 37,
+     "change": "same as Week 6",
+     "added": [],
+     "dropped": []
+    },
+    {
+     "fund": "MIDAS",
+     "backed": [
+      "QQQ 7.11%",
+      "STONKBROKER 6.7%"
+     ],
+     "voted": 26,
+     "change": "now backs QQQ; dropped NVDA",
+     "added": [
+      "QQQ"
+     ],
+     "dropped": [
+      "NVDA"
+     ]
+    },
+    {
+     "fund": "VLADD",
+     "backed": [],
+     "voted": 31,
+     "change": "same as Week 6",
+     "added": [],
+     "dropped": []
+    }
+   ],
+   "note": "Rebuilt from on-chain cards.",
+   "text": "Week 7 bell (Fri, Dec 11, 3:00 PM ET): ARGON backed NVDA 15.37% (fills in one Friday), GLD 14.75% (~4 Fridays to fill a quarter of the fund) · 87 of 281 enrolled seats (31%) · $TMF held 57.13% · since Week 6: NVDA 14.68% → 15.37%, GLD 13.54% → 14.75%. BOGLE backed NVDA 11.73% (fills in one Friday), STONKBROKER 11.6% (~14 Fridays to fill a quarter of the fund), GLD 9.76% (~4 Fridays to fill a quarter of the fund), APE 6.6% (~1737241 Fridays to fill a quarter of the fund) · 65 of 265 enrolled seats (25%) · $TMF held 64.41% · since Week 6: NVDA 11.82% → 11.73%, STONKBROKER 12.54% → 11.6%, GLD 10.14% → 9.76%, APE 5.67% → 6.6%. SMAUG backed QQQ 20.49% (~2 Fridays to fill a quarter of the fund) · 130 of 352 enrolled seats (37%) · $TMF held 46.85% · since Week 6: QQQ 19.25% → 20.49%. MIDAS backed QQQ 7.11% (~2 Fridays to fill a quarter of the fund), STONKBROKER 6.7% (~13 Fridays to fill a quarter of the fund) · 67 of 259 enrolled seats (26%) · $TMF held 34.63% · since Week 6: newly backed QQQ; dropped NVDA; STONKBROKER 6.62% → 6.7%. VLADD backed nothing: all to WETH · 105 of 338 enrolled seats (31%) · $TMF held 37.8% · since Week 6: no change. Rebuilt from on-chain cards (Robinhood Chain, Ballot contract)."
+  },
   {
    "date": "Dec 4",
    "title": "Week 6 bell",
