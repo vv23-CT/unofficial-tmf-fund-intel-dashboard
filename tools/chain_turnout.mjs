@@ -6,7 +6,9 @@
 //  - a token is BACKED when chairs holding more than half the voting weight put something on it;
 //    VETOED (headed to WETH) when some chairs did but not a majority; NO CARDS when nobody did
 //  - a backed token's share of the fund = chair-weighted average of every card's slot (zeros included)
-//  - $TMF held = (fund value in WETH - fund's WETH) / fund value; WETH = whatever is left
+//  - holdings: every token on the fund's own book (bookOf), valued at the price desk's WETH price and, as the
+//    Prospectus says, capped at about twenty Fridays of trades (20 x the desk's per-Friday limit); $TMF is what is
+//    left of the fund's value after WETH and those tokens. $TMF held = that $TMF value / fund value
 import fs from 'node:fs';
 const RPC = 'https://rpc.mainnet.chain.robinhood.com';
 const OFFICE = '0xf658b4abdafc6c8d652742d563e9d9ab8b454475'; // DividendOffice
@@ -212,13 +214,25 @@ const funds = {};
 for (const [i, f] of FUNDS.entries()) {
   const enrolled = await num(OFFICE, SEL.enrolledCount, i), voted = await num(BALLOT, SEL.chairsVoted, i, epoch), enrolled_weight = await num(OFFICE, SEL.totalWeight, i);
   const nav = await big(DESK, SEL.navInWeth, i), wethBook = await big(DESK, SEL.bookOf, i, BigInt(WETH));
-  const tmf_held = nav > 0n ? +(Number((nav - wethBook) * 1000000n / nav) / 1e6).toFixed(4) : null;
+  // what the fund holds right now, token by token (units on the fund's book, and their value in WETH)
+  const books = await pool(reg, 4, r => big(DESK, SEL.bookOf, i, BigInt(r.address)));
+  const units = books.map((b, s) => Number(b) / 10 ** reg[s].decimals);
+  const navN = Number(nav) / 1e18, wethN = Number(wethBook) / 1e18;
+  const others = reg.map((r, s) => { const market = prices[r.symbol] ? units[s] * prices[r.symbol] : null, cap = depth[r.symbol] ? 20 * depth[r.symbol] : null;
+    return { token: r.symbol, units: units[s], market, weth: market == null || cap == null ? null : Math.min(market, cap) }; }).slice(2).filter(h => h.units > 0);
+  const priced = others.every(h => h.weth != null); // a held token with no price or no depth means the $TMF value can't be worked out
+  const tmfN = navN - wethN - others.reduce((t, h) => t + (h.weth || 0), 0);
+  const sane = nav > 0n && priced && tmfN >= 0;
+  const holdings = !sane ? null : [{ token: 'TMF', units: units[0], weth: tmfN }, { token: 'WETH', units: wethN, weth: wethN }, ...others.sort((a, b) => b.weth - a.weth)]
+    .map(h => ({ token: h.token, units: +h.units.toPrecision(9), weth: +h.weth.toFixed(6), ...(h.market > h.weth ? { capped_from: +h.market.toFixed(6) } : {}) }));
+  const was = prev?.funds?.[f]?.room;
+  const tmf_held = sane ? +(tmfN / navN).toFixed(4) : was && 'holdings' in was ? was.tmf_held : null; // can't be worked out: keep the last good reading
   const r = rooms[f];
   const room_weth = tmf_held == null ? null : +(1 - tmf_held - Object.values(r.room_tokens).reduce((a, b) => a + b, 0)).toFixed(4);
   // Fridays to fill, as the ballot words it: a quarter of the fund divided by the desk's per-Friday limit for that token
   const navW = Number(nav) / 1e18, fills = {};
   for (const [t, dpt] of Object.entries(depth)) fills[t] = Math.ceil((navW / 4) / dpt);
-  const room = { chairs: r.chairs, tmf_held, room_weth, room_tokens: r.room_tokens, status: r.status, support: r.support, avg_card: r.avg_card, chairs_for: r.chairs_for, voted_weight: r.voted_weight, flip_min: r.flip_min, nav_weth: +navW.toFixed(4), fills };
+  const room = { chairs: r.chairs, tmf_held, room_weth, room_tokens: r.room_tokens, status: r.status, support: r.support, avg_card: r.avg_card, chairs_for: r.chairs_for, voted_weight: r.voted_weight, flip_min: r.flip_min, nav_weth: +navW.toFixed(4), holdings, fills };
   if (r.chairs !== voted) room.note = `cards read ${r.chairs}, contract count ${voted}`;
   // "This week" timeline: one row per day (kept current), plus a new row whenever what the room backs changes
   const history = prev && prev.epoch === epoch ? (prev.funds?.[f]?.history || []).slice() : [];
@@ -240,7 +254,7 @@ if (newWeek && !archive.some(a => a.week === prev.epoch)) {
 archive.splice(26);
 
 // --- heads-up: tokens a room newly backs (vv sends a capture for their fill time) ---
-const alerts = []; let roomsChanged = !prev || newWeek;
+const alerts = []; let roomsChanged = !prev || newWeek || !prev.funds?.argon?.room || !('holdings' in prev.funds.argon.room); // last part: redraw the share image once with the corrected $TMF share
 for (const f of FUNDS) { const was = prev?.funds?.[f]?.room; const nowR = funds[f].room;
   const before = !prev ? null : newWeek ? [] : Object.keys(was?.room_tokens || {}), after = Object.keys(nowR.room_tokens);
   if (!before || before.slice().sort().join() !== after.slice().sort().join()) roomsChanged = true;
@@ -250,7 +264,7 @@ const out = {
   asof_utc: now, block, epoch, closes_utc: closes, week_start_block: startBlock, card_times_block: block,
   source: 'Robinhood Chain (public RPC): Ballot cards and chairsVoted; DividendOffice enrolledCount and votingWeight; fund desk navInWeth and bookOf; price desk priceInWeth',
   url: 'https://robinhoodchain.blockscout.com/address/' + BALLOT, ballot: BALLOT, dividend_office: OFFICE, desk: DESK,
-  method: 'Backed = more than half of chair weight put something on the token; share = chair-weighted average of all cards; $TMF held = (fund value - fund WETH) / fund value.',
+  method: 'Backed = more than half of chair weight put something on the token; share = chair-weighted average of all cards; holdings = each token on the fund book (bookOf) x price desk price, capped at 20 x the per-Friday limit (Prospectus); $TMF = fund value less WETH and the other tokens; $TMF held = $TMF value / fund value.',
   cards_read: cards.filter(c => c.epoch === epoch).length, cards_undecoded: undecoded, prices, depth, market, usd, fdv, dex, tmf: dex.TMF ? { address: reg[0].address, ...dex.TMF, asof_utc: new Date().toISOString().replace(/\.\d+Z$/, 'Z') } : (prev?.tmf || null), token_facts, token_names, changes, price_hist: hist, funds, archive,
 };
 // Always save the reading (even if no count moved) so the page's "Updated" time shows the latest check.

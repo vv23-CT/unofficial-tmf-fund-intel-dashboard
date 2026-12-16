@@ -218,6 +218,16 @@ table.g tr.sum td{font-size:11.5px;color:var(--muted)}
 .ct.nv{padding:8px 10px}
 .nv .nvbig{margin:0 0 2px;font-size:19px;line-height:1.15}
 .nv .src{margin:0;font-size:11.5px}
+.nv .nvc{margin:0 0 6px;font-size:12px}
+.nv .nvh{margin:10px 0 5px;font-size:12.5px;font-weight:600}
+.nvt{width:100%;border-collapse:collapse;margin:6px 0;font-size:13px;font-variant-numeric:tabular-nums}
+.nvt th,.nvt td{padding:5px 0;text-align:right;border-bottom:1px solid var(--line);font-weight:400}
+.nvt th:first-child{text-align:left}
+.nvt thead th{font-size:11px;color:var(--muted);padding-top:2px}
+.nvt tbody th{font-weight:600;white-space:nowrap}.nvt td+td{color:var(--muted)}
+.nvt td,.nvt thead th+th{width:64px}
+.nvt i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.nvt small{margin-left:6px;font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}
 .sup .cal{border-left:3px solid var(--house);background:var(--card2);border-radius:0 8px 8px 0;padding:9px 11px;margin:9px 0 2px;display:flex;flex-direction:column;gap:5px}
 .sup .cal.ok{border-left-color:var(--good-t)}
 .sup .cal.no{border-left-color:var(--muted)}
@@ -727,7 +737,24 @@ function drawNavBox(){placeCT();const box=$('#navBox'),btn=$('#stNavBtn');btn.se
  if(eth&&cm)src.append('ETH '+M(eth)+' \u00b7 ',link('CoinMarketCap',cm.url),' \u00b7 '+short(cm.asof_utc));
  else if(eth&&mk&&mk.asof_utc)src.append('ETH '+M(eth)+' \u00b7 ',link('TMF price desk',mk.url),' \u00b7 '+short(mk.asof_utc));
  else src.append('ETH price not read yet.');
- body.append(src);}
+ body.append(src);
+ /* what the fund holds now, in WETH: units on its own book x TMF's price desk */
+ const hs=(f.holdings||[]).filter(h=>h.weth>0);if(!hs.length)return;
+ const big=hs.filter(h=>h.weth>=.005).sort((a,b)=>b.weth-a.weth),tiny=hs.filter(h=>h.weth<.005);
+ const bk=backed(f).map(([k])=>k),ord=bk.concat(big.map(h=>h.token).filter(t=>t!=='TMF'&&t!=='WETH'&&!bk.includes(t))); /* same colour as in the room bar above */
+ const fill=h=>h.token==='TMF'?'repeating-linear-gradient(45deg,var(--tmf) 0 6px,var(--tmfstripe) 6px 12px)':h.token==='WETH'?'var(--weth)':COL[ord.indexOf(h.token)%COL.length];
+ const nm=t=>t==='TMF'?'$TMF':t,one=v=>(v*100).toFixed(1)+'%',un=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':n.toFixed(2);
+ body.append(el('p','nvh','What it holds now'));
+ const bar=el('div','stack');bar.setAttribute('role','img');bar.setAttribute('aria-label',big.map(h=>nm(h.token)+' '+one(h.weth/nav)).join(', '));
+ const t=el('table','nvt'),hd=el('tr');['Holding (units)','WETH','Share'].forEach(x=>{const th=el('th',null,x);th.scope='col';hd.append(th);});const th=el('thead'),tb=el('tbody');th.append(hd);t.append(th,tb);
+ big.forEach(h=>{const d=el('div');d.style.width=h.weth/nav*100+'%';d.style.background=fill(h);bar.append(d);
+  const r=el('tr'),a=el('th'),i=el('i');a.scope='row';i.style.background=fill(h);a.append(i,nm(h.token));a.append(el('small',null,h.token==='WETH'?'cash':un(h.units)));
+  r.append(a,el('td',null,h.weth.toFixed(2)),el('td',null,one(h.weth/nav)));tb.append(r);});
+ body.append(bar,t);
+ const n=el('p','src');n.append('On-chain · '+short(f.hold_asof)+' · ',link('Fund desk contract','https://robinhoodchain.blockscout.com/address/'+((D.chain||{}).desk||'0xca50244f9135ed70add8d3cbd50ef6f6a76ba654')));
+ big.filter(h=>h.capped_from).forEach(h=>body.append(el('p','nvc',nm(h.token)+' is worth about '+h.capped_from.toFixed(2)+' WETH at market. TMF counts '+h.weth.toFixed(2)+', because a holding is capped at about twenty Fridays of trades.')));
+ if(tiny.length)n.append(' · also under 0.01 WETH of '+tiny.map(h=>nm(h.token)).join(', '));
+ body.append(n);}
 function drawCardTimes(){placeCT();const box=$('#ctBox'),btn=$('#stChairsBtn');btn.setAttribute('aria-expanded',CT_OPEN?'true':'false');box.hidden=!CT_OPEN;if(!CT_OPEN)return;
  const H=(D.ct||{})[SEL],f=FI[SEL],g=$('#ctG');g.replaceChildren();
  const end=D.closes_utc?new Date(D.closes_utc):null;if(!end){$('#ctH').textContent='Card times aren\'t available yet.';$('#ctF').textContent='';return;}
@@ -976,7 +1003,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();
    if(c.prices)(d.tokens||[]).forEach(t=>{const p=c.prices[t.token];if(!p)return;const m=/per 1M/.test(t.onchain||'');
      t.onchain=(m?(p*1e6).toFixed(4):p.toFixed(6))+' WETH'+(m?' per 1M':'');t.onchain_asof_utc=c.asof_utc;});
    (d.funds||[]).forEach(f=>{const x=c.funds[f.id];if(!x)return;if(!f.turnout||c.asof_utc>f.turnout.asof_utc)f.turnout={enrolled:x.enrolled,voted:x.voted,enrolled_weight:x.enrolled_weight,asof_utc:c.asof_utc,epoch:c.epoch};
-     if(x.room&&x.room.nav_weth!=null)f.nav_weth=x.room.nav_weth; /* fund size in WETH, on-chain */
+     if(x.room&&x.room.nav_weth!=null){f.nav_weth=x.room.nav_weth;f.holdings=x.room.holdings||null;f.hold_asof=c.asof_utc;} /* fund size in WETH, on-chain */
      /* the room itself, rebuilt from on-chain cards, when it is newer than the last ballot capture (same week only) */
      const r=x.room;if(r&&r.tmf_held!=null&&c.epoch===d.week&&(!f.asof_utc||c.asof_utc>f.asof_utc)){
       f.chairs=r.chairs;f.tmf_held=r.tmf_held;f.room_weth=r.room_weth;f.room_tokens=r.room_tokens;f.status=Object.assign({},f.status,r.status);f.support=r.support||null;f.avg_card=r.avg_card||null;f.chairs_for=r.chairs_for||null;f.voted_weight=r.voted_weight||null;f.flip_min=r.flip_min||null;f.enrolled_weight=x.enrolled_weight||null;
