@@ -35,6 +35,14 @@
 .winq[aria-expanded="true"]{border-color:#404040 #fff #fff #404040}
 .aboutpop{position:absolute;z-index:20;top:100%;margin-top:4px;right:8px;left:8px;max-width:320px;margin-left:auto;padding:12px 14px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:13px;line-height:1.5}
 .aboutpop[hidden]{display:none}
+.sbar{position:relative}
+.sbar>span[id]{flex:1 1 auto;min-width:0}
+@media (max-width:380px){.sbar{font-size:11px}.sbar>span[id]{padding:2px 5px}}
+.sbar .sbab{flex:none;width:24px;height:22px;align-self:center;padding:0;font:800 12px/1 var(--sans);color:#222;background:#d4d0c8;cursor:pointer;border:1px solid;border-color:#fff #404040 #404040 #fff}
+.sbar .sbab[aria-expanded="true"]{border-color:#404040 #fff #fff #404040}
+.sbar .sbab:focus-visible{outline:2px solid var(--house);outline-offset:1px}
+.sbar .aboutpop{top:auto;bottom:100%;margin:0 0 6px;left:auto;right:6px;width:min(320px,calc(100% - 12px));box-sizing:border-box;font-size:13px}
+:root[data-term] .sbar .sbab{background:#000;color:var(--acc);border:1px solid var(--acc)}
 .aboutpop.gpop{max-height:min(62vh,440px);overflow:auto;overscroll-behavior:contain}
 .winterm{font:700 11px/1 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:-1px}
 .aboutpop.tpop{max-height:min(62vh,440px);overflow:auto;overscroll-behavior:contain;padding:12px 12px 14px;max-width:360px}
@@ -513,7 +521,7 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <script>try{var t=localStorage.getItem('sfi-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head><body><div class="page">
 <div class="app" id="app">
-<div class="tbar" style="position:relative"><span class="tname">Unofficial TMF Fund Intel Dashboard</span><span class="tbr"><button class="modebtn" id="modebtn" type="button" aria-label="Switch to dark mode">☾</button><span class="winb"><button class="winq" id="aboutBtn" type="button" aria-label="About this dashboard" aria-expanded="false" aria-controls="aboutPop">i</button><button class="winq" id="glossBtn" type="button" aria-label="Glossary" aria-expanded="false" aria-controls="glossPop"><svg width="16" height="9" viewBox="0 0 13 7" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M1 0h5v1H1zM7 0h5v1H7zM0 1h1v5H0zM6 1h1v5H6zM12 1h1v5h-1zM2 2h3v1H2zM2 4h3v1H2zM8 2h3v1H8zM8 4h3v1H8zM1 6h5v1H1zM7 6h5v1H7z"/></svg></button><button class="winq" id="termBtn" type="button" aria-label="Bell results" aria-expanded="false" aria-controls="termPop"><svg width="12" height="12" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M5 0h1v1H5zM4 1h3v1H4zM3 2h5v3H3zM2 5h7v2H2zM1 7h9v1H1zM0 8h11v1H0zM4 10h3v1H4z"/></svg></button><button class="winq winterm" id="crtBtn" type="button" aria-label="Terminal theme: off" aria-pressed="false">&gt;_</button></span></span><div class="aboutpop" id="aboutPop" role="region" aria-label="About" hidden><b>About</b><p>Vibe coded by <a href="https://x.com/vv23_CT" target="_blank" rel="noopener">vv23</a> on a Smauggy Night. Original prompt by Muz (<a href="https://x.com/viper_moons" target="_blank" rel="noopener">@viper_moons</a>).</p><p class="note">Unofficial community research, not affiliated with The Mutual Fun. Not financial advice.</p></div><div class="aboutpop gpop" id="glossPop" role="region" aria-label="Glossary" hidden><b>Glossary</b><dl class="dl" id="gloss"></dl></div><div class="aboutpop tpop" id="termPop" role="region" aria-label="Bell results" hidden><pre id="termOut"></pre></div></div>
+<div class="tbar" style="position:relative"><span class="tname">Unofficial TMF Fund Intel Dashboard</span><span class="tbr"><button class="modebtn" id="modebtn" type="button" aria-label="Switch to dark mode">☾</button><span class="winb"><button class="winq" id="glossBtn" type="button" aria-label="Glossary" aria-expanded="false" aria-controls="glossPop"><svg width="16" height="9" viewBox="0 0 13 7" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M1 0h5v1H1zM7 0h5v1H7zM0 1h1v5H0zM6 1h1v5H6zM12 1h1v5h-1zM2 2h3v1H2zM2 4h3v1H2zM8 2h3v1H8zM8 4h3v1H8zM1 6h5v1H1zM7 6h5v1H7z"/></svg></button><button class="winq" id="termBtn" type="button" aria-label="Bell results" aria-expanded="false" aria-controls="termPop"><svg width="12" height="12" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M5 0h1v1H5zM4 1h3v1H4zM3 2h5v3H3zM2 5h7v2H2zM1 7h9v1H1zM0 8h11v1H0zM4 10h3v1H4z"/></svg></button><button class="winq winterm" id="crtBtn" type="button" aria-label="Terminal theme: off" aria-pressed="false">&gt;_</button></span></span><div class="aboutpop gpop" id="glossPop" role="region" aria-label="Glossary" hidden><b>Glossary</b><dl class="dl" id="gloss"></dl></div><div class="aboutpop tpop" id="termPop" role="region" aria-label="Bell results" hidden><pre id="termOut"></pre></div></div>
 <div class="tpk" id="tpk" role="region" aria-label="Token prices" hidden><div class="tpf" id="tpFix"></div><div class="tpr" id="tpRoll"><div class="tpt" id="tpTrk"></div></div></div>
 <nav class="fsw" aria-label="Choose a fund">
 <div class="fsw-row" role="tablist" id="fsw"></div>
@@ -577,7 +585,7 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 </main>
 <p class="fine">Unofficial · not affiliated with The Mutual Fun · not financial advice</p>
 </div>
-<div class="sbar"><span id="sbUpd">Updated —</span><span id="sbBell">Bell —</span></div>
+<div class="sbar"><span id="sbUpd">Updated —</span><span id="sbBell">Bell —</span><button class="sbab" id="aboutBtn" type="button" aria-label="About this dashboard" aria-expanded="false" aria-controls="aboutPop">i</button><div class="aboutpop" id="aboutPop" role="region" aria-label="About" hidden><b>About</b><p>Vibe coded by <a href="https://x.com/vv23_CT" target="_blank" rel="noopener">vv23</a> on a Smauggy Night. Original prompt by Muz (<a href="https://x.com/viper_moons" target="_blank" rel="noopener">@viper_moons</a>).</p><p class="note">Unofficial community research, not affiliated with The Mutual Fun. Not financial advice.</p></div></div>
 </div>
 
 </div>
