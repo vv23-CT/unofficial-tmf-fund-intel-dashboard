@@ -156,7 +156,7 @@ button.stbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
  .body{padding-top:8px;padding-bottom:8px;gap:10px}
  .hd{padding-top:8px;padding-bottom:2px}
  .hd .sub{margin-top:2px}
- .vtabs.vtabs{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;border:0;background:none}
+ .vtabs.vtabs{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;border:0;background:none}
  .vtabs .vtab{min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--fg);font-size:13px;white-space:normal;line-height:1.1}
  .vtabs .vtab[aria-selected="true"]{background:var(--card2);color:var(--fg);border-color:var(--line)}
  .vtabs .vtab[aria-expanded="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
@@ -167,7 +167,7 @@ button.stbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 }
 @media (max-width:899px) and (prefers-reduced-motion:reduce){.view.vp{animation:none}}
 /* view tabs */
-.vtabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.85fr) minmax(0,.85fr);border-bottom:1px solid var(--line)}
+.vtabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,.9fr);border-bottom:1px solid var(--line)}
 .vtab{cursor:pointer;border:0;background:transparent;padding:9px 2px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
 @media (max-width:400px){.vtab{font-size:12.5px;padding:9px 0}}
 .vtab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
@@ -553,7 +553,6 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <button class="vtab" role="tab" type="button" data-v="week" aria-selected="true">This week</button>
 <button class="vtab" role="tab" type="button" data-v="all" aria-selected="false">Compare funds</button>
 <button class="vtab" role="tab" type="button" data-v="news" aria-selected="false">News</button>
-<button class="vtab" role="tab" type="button" data-v="more" aria-selected="false">More</button>
 </div>
 <section class="view" role="region" aria-label="This week" data-view="week">
 <div class="vp-top"><b>This week</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
@@ -574,14 +573,6 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <div class="chips" id="nchips"><button class="chip" type="button" data-g="" aria-pressed="true">All 19</button><button class="chip" type="button" data-g="Stock" aria-pressed="false">Stocks</button><button class="chip" type="button" data-g="Chain" aria-pressed="false">On-chain</button></div>
 <div class="tl" id="nwList"></div>
 <p class="note" id="nwFoot"></p>
-</section>
-<section class="view" role="region" aria-label="More" data-view="more" hidden>
-<div class="vp-top"><b>More</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
-<div class="acc">
-<details><summary><b id="chgTitle" style="font-weight:inherit">What changed</b><span id="chgDate"></span></summary><div class="in changed" id="chg"></div></details>
-<details><summary>The Market <span id="mktSum"></span></summary><div class="in"><div class="tiles" id="tiles"></div></div></details>
-<details><summary>How the vote works <span id="rulesSum"></span></summary><div class="in"><dl class="dl" id="rules"></dl></div></details>
-</div>
 </section>
 </main>
 <p class="fine">Unofficial · not affiliated with The Mutual Fun · not financial advice</p>
@@ -1014,30 +1005,6 @@ function drawTicker(){const box=$('#tpk');if(!box)return;
  if(items.length){trk.append(mk(false),mk(true));trk.style.setProperty('--tpd',Math.max(40,items.length*4.5)+'s');}
  box.hidden=false;}
 drawTicker();
-/* more */
-const u=D.updates[0];
-function drawChg(u){const box=$('#chg');box.textContent='';
- if(!u.rows){$('#chgDate').textContent=u.date||'';String(u.text||'').split(/(?<=\.)\s+(?=[A-Z])/).forEach(t=>box.append(el('p','chp',t)));return;}
- const cmp=u.prev_week!=null,n=u.rows.filter(r=>(r.added||[]).length||(r.dropped||[]).length).length;
- $('#chgTitle').textContent=cmp?'What changed since Week '+u.prev_week:(u.title||'What changed');
- $('#chgDate').textContent=cmp?(n?n+' of '+u.rows.length+' funds changed':'Nothing changed'):(u.date||'');
- box.append(el('p','cwhy',cmp?'Compared with last week\'s bell ('+(u.when||u.date)+'). Each fund shows what it added or dropped.':'Where each fund landed at the bell ('+(u.when||u.date)+').'));
- u.rows.forEach(r=>{const id=String(r.fund||'').toLowerCase(),hc=HOUSE[id]||['#453629','#fff'];
-  const row=el('div','chr');row.style.setProperty('--fh',hc[0]);row.style.setProperty('--fhi',hc[1]);
-  const top=el('div','cht');top.append(el('b','chf',r.fund));const k=el('span','cchips');
-  const ad=r.added||[],dr=r.dropped||[];
-  if(cmp&&(ad.length||dr.length)){ad.forEach(t=>k.append(el('span','cchip add','+ '+t)));dr.forEach(t=>k.append(el('span','cchip drop','− '+t)));}
-  else if(cmp)k.append(el('span','cnone','No change'));
-  top.append(k);row.append(top);
-  row.append(el('div','cnow',(cmp?'Backing now: ':'Backing: ')+(r.backed.length?r.backed.join(' · '):'nothing')+(r.voted!=null?' · '+r.voted+'% of Seats voted':'')));
-  box.append(row);});
-}
-drawChg(u);
-const M=id=>D.market.find(r=>r.id===id);
-{const mc=M('mcap'),sk=M('stocks');$('#mktSum').textContent=[mc?'Crypto '+F.usdT(mc.value):'',sk?'Stocks '+F.pct(sk.value):''].filter(Boolean).join(' · ');}
-D.market.forEach(r=>{const t=el('div','tile');t.append(el('div','l',r.label));const v=el('div','v',r.fmt==='txt'?String(r.value):(F[r.fmt]||F.int)(Number(r.value)));if(r.fmt==='pct'||r.fmt==='usdM')v.classList.add(r.value<0?'down':'up');t.append(v);const s=el('div','s');s.append(r.asof+' · ',link(r.source,r.url));t.append(s);$('#tiles').append(t);});
-$('#rulesSum').textContent=D.rules.length+' short rules';
-D.rules.forEach(r=>$('#rules').append(el('dt',null,r.rule),el('dd',null,r.text)));
 D.glossary.forEach(g=>$('#gloss').append(el('dt',null,g.term),el('dd',null,g.def)));
 
 select(SEL,0);
