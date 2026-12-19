@@ -148,6 +148,24 @@ button.stbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
  .#app>.ct .ct-f{font-size:13.5px}
 }
 .swipehint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:-4px}
+.vp-top{display:none}
+@media (max-width:899px){
+ .swipehint{display:none}
+ #fcTurn .tu-src{display:none}
+ .stat>span{white-space:nowrap}
+ .body{padding-top:8px;padding-bottom:8px;gap:10px}
+ .hd{padding-top:8px;padding-bottom:2px}
+ .hd .sub{margin-top:2px}
+ .vtabs.vtabs{position:static;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;border:0;background:none}
+ .vtabs .vtab{min-height:44px;padding:0 4px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--fg);font-size:13px;white-space:normal;line-height:1.1}
+ .vtabs .vtab[aria-selected="true"]{background:var(--card2);color:var(--fg);border-color:var(--line)}
+ .vtabs .vtab[aria-expanded="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+ .view.vp{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,460px);max-height:min(82vh,680px);overflow:auto;overscroll-behavior:contain;margin:0;padding:0 14px 14px;border-radius:12px;background:var(--panel);box-shadow:0 14px 40px rgba(0,0,0,.35);animation:ctpop .16s ease-out}
+ .view.vp .vp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:2;margin:0 -14px;padding:10px 14px 8px;background:var(--panel);border-bottom:1px solid var(--line)}
+ .view.vp .vp-top b{font-size:15px}
+ .view.vp .vp-x{min-width:40px;min-height:40px;font-size:16px}
+}
+@media (max-width:899px) and (prefers-reduced-motion:reduce){.view.vp{animation:none}}
 /* view tabs */
 .vtabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,.85fr) minmax(0,.85fr);border-bottom:1px solid var(--line)}
 .vtab{cursor:pointer;border:0;background:transparent;padding:9px 2px;font-size:13.5px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
@@ -537,24 +555,28 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <button class="vtab" role="tab" type="button" data-v="news" aria-selected="false">News</button>
 <button class="vtab" role="tab" type="button" data-v="more" aria-selected="false">More</button>
 </div>
-<section class="view" data-view="week">
+<section class="view" role="region" aria-label="This week" data-view="week">
+<div class="vp-top"><b>This week</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
 <p class="wkhead" id="wkHead"></p>
 <ol class="wk" id="wkList"></ol>
 <details class="lastbell fh" id="lastBell" hidden><summary id="lbSum"></summary><div class="lb-in"><table class="br" id="fhT"></table><button class="toggle" type="button" id="fhMore" hidden></button></div></details>
 </section>
 
-<section class="view" data-view="all" hidden>
+<section class="view" role="region" aria-label="Compare funds" data-view="all" hidden>
+<div class="vp-top"><b>Compare funds</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
 <div class="gwrap"><table class="g" id="grid"><colgroup><col class="tk"><col span="5"></colgroup><thead><tr id="gHead"><th>Token</th></tr></thead><tbody></tbody></table></div>
 <button class="toggle" type="button" id="gToggle">Show all 19 tokens</button>
 <p class="note"><span class="cell b">7.87%</span> backed: its share of the fund · <span class="cell vs">42%</span> vetoed: the share of seat weight that put something on it (backing needs over 50%) · · no cards yet. The top rows show seats voting.</p>
 </section>
-<section class="view" data-view="news" hidden>
+<section class="view" role="region" aria-label="News" data-view="news" hidden>
+<div class="vp-top"><b>News</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
 <p class="note" id="nwIntro"></p>
 <div class="chips" id="nchips"><button class="chip" type="button" data-g="" aria-pressed="true">All 19</button><button class="chip" type="button" data-g="Stock" aria-pressed="false">Stocks</button><button class="chip" type="button" data-g="Chain" aria-pressed="false">On-chain</button></div>
 <div class="tl" id="nwList"></div>
 <p class="note" id="nwFoot"></p>
 </section>
-<section class="view" data-view="more" hidden>
+<section class="view" role="region" aria-label="More" data-view="more" hidden>
+<div class="vp-top"><b>More</b><button class="ct-x vp-x" type="button" aria-label="Close">✕</button></div>
 <div class="acc">
 <details><summary><b id="chgTitle" style="font-weight:inherit">What changed</b><span id="chgDate"></span></summary><div class="in changed" id="chg"></div></details>
 <details><summary>The Market <span id="mktSum"></span></summary><div class="in"><div class="tiles" id="tiles"></div></div></details>
@@ -618,7 +640,7 @@ const local=iso=>iso?fmtT.format(new Date(iso)):'';
 const stamp=(t,iso,txt)=>{t.textContent=iso?local(iso):(txt||'—');if(iso)t.dateTime=iso;};
 /* opens on SMAUG unless the link names a fund (#argon, #midas, ...) */
 let SEL=(()=>{const h=location.hash.slice(1).toLowerCase();if(FI[h])return h;return FI.smaug?'smaug':FUNDS[0].id;})();
-let VIEW='week',G='',ALL=false;
+let VIEW='week',G='',ALL=false,VPOP=null;
 
 /* bell + status */
 const BELL=Date.parse(D.bell_utc);
@@ -673,7 +695,7 @@ function select(id,dx){SEL=id;const f=FI[id];
  drawWeek();drawTok();drawNews();drawGrid();drawCardTimes();}
 
 /* views */
-$$('.vtab').forEach(t=>t.addEventListener('click',()=>{const sc=document.getElementById('scroll'),vt=document.querySelector('.vtabs');if(sc&&vt&&sc.scrollTop>vt.offsetTop-12)sc.scrollTop=vt.offsetTop-12;VIEW=t.dataset.v;$$('.vtab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$$('.view').forEach(v=>v.hidden=v.dataset.view!==VIEW);}));
+$$('.vtab').forEach(t=>t.addEventListener('click',()=>{if(!WIDE.matches){vpOpen(t.dataset.v);return;}const sc=document.getElementById('scroll'),vt=document.querySelector('.vtabs');if(sc&&vt&&sc.scrollTop>vt.offsetTop-12)sc.scrollTop=vt.offsetTop-12;VIEW=t.dataset.v;$$('.vtab').forEach(x=>x.setAttribute('aria-selected',String(x===t)));$$('.view').forEach(v=>v.hidden=v.dataset.view!==VIEW);}));
 
 /* Bell results: each week's final room per fund, rebuilt from that week's on-chain cards (chain.json archive) */
 const ARCH=()=>(D.archive||[]).filter(a=>a.funds&&Object.values(a.funds).some(x=>x.chairs>0));
@@ -954,14 +976,25 @@ $('#nvX').addEventListener('click',()=>{NV_OPEN=false;drawNavBox();$('#stNavBtn'
 /* on phones the three stat boxes open as centred popups over a dimmed page */
 {const bk=el('div','ctback');bk.id='ctBack';bk.hidden=true;document.body.append(bk);
  const BX=[['#ctBox','#ctX'],['#tkBox','#tkX'],['#navBox','#nvX']];let was=false;
- const sync=()=>{const open=BX.find(([b])=>!$(b).hidden),on=!WIDE.matches&&!!open;bk.hidden=!on;document.documentElement.classList.toggle('ctmodal',on);
-  if(on&&!was)$(open[1]).focus();was=on;};
+ const vpEl=()=>VPOP?document.querySelector('.view[data-view="'+VPOP+'"]'):null;
+ const sync=()=>{const open=BX.find(([b])=>!$(b).hidden),on=!WIDE.matches&&(!!open||!!VPOP);bk.hidden=!on;document.documentElement.classList.toggle('ctmodal',on);
+  if(on&&!was)(open?$(open[1]):vpEl().querySelector('.vp-x')).focus();was=on;};
+ /* phones: the section tabs open their section as a popup instead of below the card */
+ window.vpOpen=v=>{CT_OPEN=TK_OPEN=NV_OPEN=false;drawCardTimes();drawTkBox();drawNavBox();VPOP=v;VIEW=v;
+  $$('.view').forEach(x=>{const me=x.dataset.view===v;x.hidden=!me;x.classList.toggle('vp',me);x.setAttribute('role',me?'dialog':'region');});
+  $$('.vtab').forEach(x=>{x.setAttribute('aria-expanded',String(x.dataset.v===v));x.setAttribute('aria-selected',String(x.dataset.v===v));});was=false;sync();};
+ const vpClose=()=>{const v=VPOP;if(!v)return;VPOP=null;$$('.view').forEach(x=>{x.hidden=true;x.classList.remove('vp');x.setAttribute('role','region');});
+  $$('.vtab').forEach(x=>{x.setAttribute('aria-expanded','false');x.setAttribute('aria-selected','false');});sync();const t=document.querySelector('.vtab[data-v="'+v+'"]');t&&t.focus();};
+ $$('.vp-x').forEach(b=>b.addEventListener('click',vpClose));
+ const lay=()=>{if(WIDE.matches){VPOP=null;$$('.view').forEach(x=>{x.classList.remove('vp');x.setAttribute('role','region');x.hidden=x.dataset.view!==VIEW;});$$('.vtab').forEach(x=>{x.removeAttribute('aria-expanded');x.setAttribute('aria-selected',String(x.dataset.v===VIEW));});}
+  else if(!VPOP){$$('.view').forEach(x=>x.hidden=true);$$('.vtab').forEach(x=>{x.setAttribute('aria-expanded','false');x.setAttribute('aria-selected','false');});}sync();};
+ WIDE.addEventListener&&WIDE.addEventListener('change',lay);lay();
  const wrap=f=>function(){const r=f.apply(this,arguments);sync();return r;};
  drawTkBox=wrap(drawTkBox);drawNavBox=wrap(drawNavBox);drawCardTimes=wrap(drawCardTimes);
- const closeAll=()=>{const b=BX.find(([q])=>!$(q).hidden);CT_OPEN=TK_OPEN=NV_OPEN=false;drawCardTimes();drawTkBox();drawNavBox();
+ const closeAll=()=>{if(VPOP){vpClose();return;}const b=BX.find(([q])=>!$(q).hidden);CT_OPEN=TK_OPEN=NV_OPEN=false;drawCardTimes();drawTkBox();drawNavBox();
   if(b)({'#ctBox':$('#stChairsBtn'),'#tkBox':$('#stBackedBtn'),'#navBox':$('#stNavBtn')})[b[0]].focus();};
  bk.addEventListener('click',closeAll);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BX.some(([q])=>!$(q).hidden))closeAll();});}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(VPOP||BX.some(([q])=>!$(q).hidden)))closeAll();});}
 $('#ctX').addEventListener('click',()=>{CT_OPEN=false;drawCardTimes();$('#stChairsBtn').focus();});
 WIDE.addEventListener&&WIDE.addEventListener('change',()=>{drawCardTimes();drawTkBox();drawNavBox();});
 addEventListener('resize',setVTH);
