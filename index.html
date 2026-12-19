@@ -85,6 +85,10 @@
 .stat span{font-size:11.5px;color:var(--muted)}
 .stat b{font:400 20px/1.15 var(--serif);font-variant-numeric:tabular-nums}
 .stat em{font-style:normal;font-size:11px;color:var(--good-t);font-weight:600}
+.stat .seu{font:600 10.5px/1 var(--sans,inherit);color:var(--muted)}
+#stNav.up{color:var(--good-t)}#stNav.dn{color:var(--bad,#b8443a)}
+.nvt.sea td{width:auto;white-space:nowrap;color:var(--ink,inherit)}
+.sep{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
 button.stbtn{font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none}
 button.stbtn .car{font-style:normal;font-size:10px;display:inline-block;transition:transform .15s}
 button.stbtn{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -517,7 +521,7 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <button class="stat stbtn" type="button" id="stChairsBtn" aria-expanded="false" aria-controls="ctBox"><span>Seats voted <i class="car" aria-hidden="true">▾</i></span><b><span id="stChairs">—</span> <em id="stFloor"></em></b></button>
 
 <button class="stat stbtn" type="button" id="stBackedBtn" aria-expanded="false" aria-controls="tkBox"><span>Tokens backed <i class="car" aria-hidden="true">▾</i></span><b id="stBacked">—</b></button>
-<button class="stat stbtn" type="button" id="stNavBtn" aria-expanded="false" aria-controls="navBox" title="What the fund is worth in WETH (fund desk navInWeth, on-chain)"><span>Fund size (WETH) <i class="car" aria-hidden="true">▾</i></span><b id="stNav">—</b></button>
+<button class="stat stbtn" type="button" id="stNavBtn" aria-expanded="false" aria-controls="navBox" title="One seat’s share of the fund since the last bell: fund size ÷ enrolled seats, in ETH (on-chain)"><span>Each seat <i class="car" aria-hidden="true">▾</i></span><b><span id="stNav">—</span> <small class="seu">ETH</small></b></button>
 </div>
 <div class="ct nv" id="navBox" hidden><div id="nvBody"></div></div>
 <div class="ct tk" id="tkBox" hidden><div class="ct-top"><div class="ct-h" id="tkH"></div><span class="tk-act"><button class="ct-x tk-copy" type="button" id="tkCopy" aria-label="Copy a short summary to share">Copy</button><button class="ct-x" type="button" id="tkX" aria-label="Close">✕</button></span></div>
@@ -666,7 +670,7 @@ function select(id,dx){SEL=id;const f=FI[id];
  const st=$('#fcStack'),lg=$('#fcLeg');st.replaceChildren();lg.replaceChildren();
  parts.forEach(([l,v,fill])=>{const d=el('div');d.style.width=(v*100)+'%';d.style.background=fill;st.append(d);const s=el('span');const i=el('i');i.style.background=fill;s.append(i,l+' ');s.append(el('b',null,P(v)));lg.append(s);});
  st.setAttribute('aria-label',parts.map(([l,v])=>l+' '+P(v)).join(', '));
- const chairsNow=tw?T.voted:f.chairs;$('#stChairs').textContent=chairsNow;$('#stFloor').textContent=chairsNow>=f.floor?'✓':'of '+f.floor;$('#stFloor').title=chairsNow>=f.floor?'Over the 25-seat floor: the dials move at the bell':'Below the 25-seat floor';$('#stBacked').textContent=b.length+' of '+D.tokens.length;$('#stNav').textContent=f.nav_weth!=null?f.nav_weth.toFixed(2):'—';if(NV_OPEN)drawNavBox();
+ const chairsNow=tw?T.voted:f.chairs;$('#stChairs').textContent=chairsNow;$('#stFloor').textContent=chairsNow>=f.floor?'✓':'of '+f.floor;$('#stFloor').title=chairsNow>=f.floor?'Over the 25-seat floor: the dials move at the bell':'Below the 25-seat floor';$('#stBacked').textContent=b.length+' of '+D.tokens.length;{const sd=seatDelta(),sn=$('#stNav'),r=sd.d!=null?+sd.d.toFixed(4):null;sn.textContent=r!=null?ETH4(r):'—';sn.className=r>0?'up':r<0?'dn':'';}if(NV_OPEN)drawNavBox();
  try{localStorage.setItem('tfi-fund',id)}catch(e){}try{history.replaceState(null,'','#'+id)}catch(e){}
  drawWeek();drawTok();drawNews();drawGrid();drawCardTimes();}
 
@@ -703,6 +707,12 @@ function drawBell(){const A=ARCH(),lb=$('#lastBell');
  drawTerm(A);}
 const VOT=y=>y.enrolled_last_reading?y.chairs+' of '+y.enrolled_last_reading:String(y.chairs);
 const NAV=y=>y.nav_weth_last_reading!=null?y.nav_weth_last_reading.toFixed(2):'—';
+/* Each seat: one seat's share of the fund = fund size (navInWeth) / enrolled seats (enrolledCount), in ETH. Now vs the last bell (chain.json archive). Not adjusted for any payouts out of the fund. */
+const SEAT_NOW=f=>{const e=f.turnout&&f.turnout.enrolled;return f.nav_weth!=null&&e?f.nav_weth/e:null;};
+const SEAT_AT=y=>y&&y.nav_weth_last_reading!=null&&y.enrolled_last_reading?y.nav_weth_last_reading/y.enrolled_last_reading:null;
+const ETH4=v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(4);
+function seatDelta(){const f=FI[SEL],A=ARCH().filter(a=>a.funds[SEL]),now=SEAT_NOW(f),at=A.length?SEAT_AT(A[0].funds[SEL]):null;
+ return{f,A,now,at,d:now!=null&&at!=null?now-at:null};}
 /* backed tokens at a bell, each with its on-chain price move vs ETH since that bell (archive prices_weth vs the latest reading) */
 function backsCell(a,y){const td=el('td'),bk=Object.entries(y.room_tokens||{}).sort((p,q)=>q[1]-p[1]);if(!bk.length){td.textContent='All to WETH';return td;}
  bk.forEach(([t,v],i)=>{const line=el('div','bk');line.append(t+' '+P(v));const p0=(a.prices_weth||{})[t],p1=(D.cprices||{})[t];
@@ -730,8 +740,19 @@ function drawTkBox(){placeCT();const box=$('#tkBox'),btn=$('#stBackedBtn');btn.s
 function drawNavBox(){placeCT();const box=$('#navBox'),btn=$('#stNavBtn');btn.setAttribute('aria-expanded',NV_OPEN?'true':'false');box.hidden=!NV_OPEN;if(!NV_OPEN)return;
  const f=FI[SEL],mk=D.mkt,nav=f.nav_weth,body=$('#nvBody');body.replaceChildren();
  if(nav==null){body.append(el('p','m','Not read yet.'));return;}
+ /* Each seat, since the last bell and over the last full week */
+ {const sd=seatDelta(),A=sd.A,W=v=>v.toFixed(4)+' ETH';
+  if(sd.d!=null){const r=+sd.d.toFixed(4),h=el('p','nvbig'),b=el('b','mv '+(r>0?'up':r<0?'dn':''),ETH4(r)+' ETH');h.append(b,' each seat since the Week '+A[0].week+' bell');body.append(h);
+   const t=el('table','nvt sea'),tb=el('tbody');t.append(tb);
+   const row=(k,v)=>{const tr=el('tr'),th=el('th',null,k);th.scope='row';tr.append(th,el('td',null,v));tb.append(tr);};
+   row('At the Week '+A[0].week+' bell',W(sd.at));row('Now',W(sd.now));
+   if(A[1]){const p=SEAT_AT(A[1].funds[SEL]);if(p!=null)row('Week '+A[0].week+' (bell to bell)',ETH4(+(sd.at-p).toFixed(4))+' ETH');}
+   body.append(t);
+   body.append(el('p','sep','Fund size \u00f7 enrolled seats, in ETH. New seats joining don\u2019t count as gains. Not adjusted for any payouts out of the fund.'));}
+  else body.append(el('p','m','Each seat: not enough readings yet.'));
+  body.append(el('p','nvh','Fund size: '+nav.toFixed(2)+' WETH'));}
  const cm=D.ethusd,eth=cm?cm.price:(mk&&mk.eth_usd),M=v=>'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):v.toFixed(2));
- const head=el('p','nvbig');head.append(eth?el('b',null,'\u2248 '+M(nav*eth)):el('b',null,nav.toFixed(2)+' WETH'));body.append(head);
+ if(eth)body.append(el('p','sep','\u2248 '+M(nav*eth)));
  const short=iso=>new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(iso));
  const src=el('p','src');
  if(eth&&cm)src.append('ETH '+M(eth)+' \u00b7 ',link('CoinMarketCap',cm.url),' \u00b7 '+short(cm.asof_utc));
