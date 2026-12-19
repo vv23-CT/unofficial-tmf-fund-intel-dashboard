@@ -103,6 +103,17 @@ button.stbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 .ct-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
 .ct-h{font-size:12px;color:var(--muted)}.ct-h b{color:var(--fg)}
 .tk-act{display:flex;gap:6px;flex:none}.tk-copy{font-weight:600;color:var(--fg)!important}
+.ctback{position:fixed;inset:0;z-index:55;background:rgba(28,18,14,.5)}
+.ctback[hidden]{display:none}
+@media (max-width:899px){
+ #app>.ct{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:min(80vh,640px);overflow:auto;overscroll-behavior:contain;margin:0;padding:12px 14px 14px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:ctpop .16s ease-out}
+ #app>.ct .ct-top{position:sticky;top:-12px;z-index:1;margin:-12px -14px 8px;padding:12px 14px 8px;background:inherit;align-items:center}
+ #app>.ct .ct-x{min-width:40px;min-height:40px;font-size:16px}
+ #app>.ct .ct-h{font-size:14px}
+ html.ctmodal{overflow:hidden}
+}
+@keyframes ctpop{from{opacity:0;transform:translate(-50%,-46%)}}
+@media (prefers-reduced-motion:reduce){#app>.ct{animation:none}}
 .ct-x{font:inherit;font-size:12px;line-height:1;background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);padding:4px 7px;cursor:pointer}
 .ct-k{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-top:6px}
 .ct-k i{flex:0 1 140px;height:8px;border-radius:99px;background:linear-gradient(90deg,#fff1b3,#ffc95c,#f5844c,#d9455f,#8a2a7a,#3d2266)}
@@ -127,14 +138,14 @@ button.stbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
 }
 .ct-g .c{color:#3b2a14;font-weight:600}
 @media (min-width:900px){
- .body>.ct{grid-column:2;margin:0 0 4px;padding:14px 16px 14px;box-shadow:0 2px 0 var(--edge)}
- .body>.ct .ct-h{font-size:13.5px}
- .body>.ct .ct-g{gap:5px;font-size:13px}
- .body>.ct .ct-g .l{font-size:12.5px}
- .body>.ct .ct-g>div{height:42px;border-radius:5px}
- .body>.ct .ct-g .hd{font-size:12.5px}.body>.ct .ct-g .hd small{font-size:11px}
- .body>.ct .ct-k i{flex-basis:220px;height:10px}
- .body>.ct .ct-f{font-size:13.5px}
+ .#app>.ct{grid-column:2;margin:0 0 4px;padding:14px 16px 14px;box-shadow:0 2px 0 var(--edge)}
+ .#app>.ct .ct-h{font-size:13.5px}
+ .#app>.ct .ct-g{gap:5px;font-size:13px}
+ .#app>.ct .ct-g .l{font-size:12.5px}
+ .#app>.ct .ct-g>div{height:42px;border-radius:5px}
+ .#app>.ct .ct-g .hd{font-size:12.5px}.#app>.ct .ct-g .hd small{font-size:11px}
+ .#app>.ct .ct-k i{flex-basis:220px;height:10px}
+ .#app>.ct .ct-f{font-size:13.5px}
 }
 .swipehint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:-4px}
 /* view tabs */
@@ -510,14 +521,14 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <button class="stat stbtn" type="button" id="stBackedBtn" aria-expanded="false" aria-controls="tkBox"><span>Tokens backed <i class="car" aria-hidden="true">▾</i></span><b id="stBacked">—</b></button>
 <button class="stat stbtn" type="button" id="stNavBtn" aria-expanded="false" aria-controls="navBox" title="One seat’s share of the fund since the last bell: fund size ÷ enrolled seats, in ETH (on-chain)"><span>Each seat <i class="car" aria-hidden="true">▾</i></span><b><span id="stNav">—</span> <small class="seu">ETH</small></b></button>
 </div>
-<div class="ct nv" id="navBox" hidden><div id="nvBody"></div></div>
-<div class="ct tk" id="tkBox" hidden><div class="ct-top"><div class="ct-h" id="tkH"></div><span class="tk-act"><button class="ct-x tk-copy" type="button" id="tkCopy" aria-label="Copy a short summary to share">Copy</button><button class="ct-x" type="button" id="tkX" aria-label="Close">✕</button></span></div>
+<div class="ct nv" id="navBox" role="dialog" aria-label="Each seat" hidden><div class="ct-top"><div class="ct-h"><b>Each seat</b></div><button class="ct-x" type="button" id="nvX" aria-label="Close">✕</button></div><div id="nvBody"></div></div>
+<div class="ct tk" id="tkBox" role="dialog" aria-label="Tokens backed" hidden><div class="ct-top"><div class="ct-h" id="tkH"></div><span class="tk-act"><button class="ct-x tk-copy" type="button" id="tkCopy" aria-label="Copy a short summary to share">Copy</button><button class="ct-x" type="button" id="tkX" aria-label="Close">✕</button></span></div>
 <div class="chips" id="tchips"><button class="chip" type="button" data-g="" aria-pressed="true">All 19</button><button class="chip" type="button" data-g="Stock" aria-pressed="false">Stocks</button><button class="chip" type="button" data-g="Stable" aria-pressed="false">Stable</button><button class="chip" type="button" data-g="Meme" aria-pressed="false">Memes</button></div>
 <div class="tsbk" id="tsbKey" hidden><span class="tsb-b"><i style="width:40%"></i><em></em></span><span id="tsbKeyT"></span></div>
 <div class="tl" id="tokList"></div>
 <p class="note">Most support first: the share of seat weight that put something on each token. Tap a token for its price, news and source.</p>
 </div>
-<div class="ct" id="ctBox" hidden><div class="ct-top"><div class="ct-h" id="ctH"></div><button class="ct-x" type="button" id="ctX" aria-label="Close">✕</button></div><div class="ct-g" id="ctG" role="table"></div><div class="ct-k" aria-hidden="true"><span>fewer</span><i></i><span>more</span></div><div class="ct-f" id="ctF"></div><div class="tu-src" id="ctSrc"></div></div>
+<div class="ct" id="ctBox" role="dialog" aria-label="Seats voted" hidden><div class="ct-top"><div class="ct-h" id="ctH"></div><button class="ct-x" type="button" id="ctX" aria-label="Close">✕</button></div><div class="ct-g" id="ctG" role="table"></div><div class="ct-k" aria-hidden="true"><span>fewer</span><i></i><span>more</span></div><div class="ct-f" id="ctF"></div><div class="tu-src" id="ctSrc"></div></div>
 </section>
 <div class="swipehint">Swipe the card or tap a fund above</div>
 <div class="vtabs" role="tablist" aria-label="Sections">
@@ -720,7 +731,7 @@ const HEAT_STOPS=['#fff1b3','#ffc95c','#f5844c','#d9455f','#8a2a7a','#3d2266'];
 const HEAT=t=>{if(t<=0)return['transparent',false];const x=Math.min(1,t)*(HEAT_STOPS.length-1),i=Math.min(HEAT_STOPS.length-2,Math.floor(x)),f=x-i;return['color-mix(in srgb,'+HEAT_STOPS[i+1]+' '+Math.round(f*100)+'%,'+HEAT_STOPS[i]+')',x>=2.6];};
 /* on wide screens the grid opens in the right column, larger; on phones it opens under the boxes */
 const WIDE=matchMedia('(min-width:900px)');
-function placeCT(){['#ctBox','#tkBox','#navBox'].forEach(q=>{const box=$(q);if(WIDE.matches){const vt=document.querySelector('.body>.vtabs');if(box.parentElement!==vt.parentElement||box.nextElementSibling!==vt)vt.before(box);}else{const st=document.querySelector('#fcard .stats');if(box.previousElementSibling!==st)st.after(box);}});}
+function placeCT(){['#ctBox','#tkBox','#navBox'].forEach(q=>{const box=$(q);if(WIDE.matches){const vt=document.querySelector('.body>.vtabs');if(box.parentElement!==vt.parentElement||box.nextElementSibling!==vt)vt.before(box);}else{const app=$('#app');if(box.parentElement!==app)app.append(box);}});}
 let TK_OPEN=false,NV_OPEN=false;
 function drawTkBox(){placeCT();const box=$('#tkBox'),btn=$('#stBackedBtn');btn.setAttribute('aria-expanded',TK_OPEN?'true':'false');box.hidden=!TK_OPEN;}
 /* Fund size in dollars: the fund's WETH value at the on-chain ETH price, and the room split in both */
@@ -939,6 +950,18 @@ $('#tkCopy').addEventListener('click',async()=>{const t=shareText(),btn=$('#tkCo
  try{await navigator.clipboard.writeText(t);ok=true;}catch(e){try{const ta=el('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove();}catch(e2){}}
  btn.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>{btn.textContent='Copy';},2000);});
 $('#tkX').addEventListener('click',()=>{TK_OPEN=false;drawTkBox();$('#stBackedBtn').focus();});
+$('#nvX').addEventListener('click',()=>{NV_OPEN=false;drawNavBox();$('#stNavBtn').focus();});
+/* on phones the three stat boxes open as centred popups over a dimmed page */
+{const bk=el('div','ctback');bk.id='ctBack';bk.hidden=true;document.body.append(bk);
+ const BX=[['#ctBox','#ctX'],['#tkBox','#tkX'],['#navBox','#nvX']];let was=false;
+ const sync=()=>{const open=BX.find(([b])=>!$(b).hidden),on=!WIDE.matches&&!!open;bk.hidden=!on;document.documentElement.classList.toggle('ctmodal',on);
+  if(on&&!was)$(open[1]).focus();was=on;};
+ const wrap=f=>function(){const r=f.apply(this,arguments);sync();return r;};
+ drawTkBox=wrap(drawTkBox);drawNavBox=wrap(drawNavBox);drawCardTimes=wrap(drawCardTimes);
+ const closeAll=()=>{const b=BX.find(([q])=>!$(q).hidden);CT_OPEN=TK_OPEN=NV_OPEN=false;drawCardTimes();drawTkBox();drawNavBox();
+  if(b)({'#ctBox':$('#stChairsBtn'),'#tkBox':$('#stBackedBtn'),'#navBox':$('#stNavBtn')})[b[0]].focus();};
+ bk.addEventListener('click',closeAll);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&BX.some(([q])=>!$(q).hidden))closeAll();});}
 $('#ctX').addEventListener('click',()=>{CT_OPEN=false;drawCardTimes();$('#stChairsBtn').focus();});
 WIDE.addEventListener&&WIDE.addEventListener('change',()=>{drawCardTimes();drawTkBox();drawNavBox();});
 addEventListener('resize',setVTH);
