@@ -50,12 +50,12 @@
 .modebtn:focus-visible{outline:2px solid var(--title);outline-offset:1px}
 .hd{padding:12px 14px 8px;display:flex;flex-direction:column;gap:2px}
 .kick{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hd h1{margin:0;font:400 24px/1.15 var(--serif);text-wrap:balance}
+.hd h1{margin:0;font:400 18px/1.2 var(--serif);text-wrap:balance}
 .hd .sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .bell{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--pink);color:#fff}
 /* sticky fund switcher */
 .fsw{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);padding:8px 10px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -10px rgba(0,0,0,.35)}
-.fsw-l{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 2px 5px}
+
 .fsw-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--pale);padding:3px;border-radius:12px}
 .fbtn{position:relative;cursor:pointer;border:0;background:transparent;border-radius:9px;padding:8px 2px 7px;font-weight:700;font-size:13px;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .fbtn small{font-weight:500;font-size:10.5px;color:var(--muted);white-space:nowrap}
@@ -393,7 +393,7 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 :root[data-term] .tbar .tname::before{content:"$ "}
 :root[data-term] .app .tbar .winq,:root[data-term] .app .tbar .modebtn{background:#000;color:var(--acc);border:1px solid var(--acc)}
 :root[data-term] .modebtn{display:none}
-:root[data-term] .hd h1{font:700 18px/1.2 var(--mono)}
+:root[data-term] .hd h1{font:700 15px/1.2 var(--mono)}
 :root[data-term] .hd h1::before{content:"> ";color:var(--acc)}
 :root[data-term] .bell{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 :root[data-term] .fsw-row{background:transparent;gap:0;border:1px solid var(--line);padding:0}
@@ -427,17 +427,6 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 @media (prefers-reduced-motion:reduce){.tpt{animation:none}.tpr{overflow-x:auto}}
 :root[data-term] .tpk{background:#000;border-bottom-color:var(--line)}:root[data-term] .tpk .up{color:var(--acc)}:root[data-term] .tpk .down{color:#ff6b5e}
 
-/* collapse the fund card on phones: tap the heading */
-.hdtog{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:0;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;line-height:inherit;text-wrap:balance}
-.hdtog .chev{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--line);border-radius:7px;background:var(--card2);font:700 14px/1 var(--sans);font-style:normal;color:var(--muted);transition:transform .2s ease}
-.hdtog[aria-expanded="false"] .chev{transform:rotate(-90deg)}
-.hdtog:focus-visible{outline:2px solid var(--house);outline-offset:3px;border-radius:6px}
-.fcmini{margin-top:6px;padding:7px 10px;border:1px solid var(--line);border-left:4px solid var(--house);border-radius:8px;background:var(--card2);font-size:13px;font-weight:600}
-.fcmini{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.fcmini[hidden]{display:none}
-@media (max-width:899px){.app[data-fcc="1"] .fcard,.app[data-fcc="1"] .swipehint{display:none}}
-@media (min-width:900px){.hdtog .chev{display:none}.hdtog{cursor:default}.fcmini{display:none!important}}
-:root[data-term] .hdtog .chev{border-color:var(--acc);color:var(--acc);background:#000}
 
 /* More tab: soft section cards, icon chips, compact "What changed" rows */
 .chr{margin:0 0 5px;padding:6px 10px 7px;border:0;border-left:4px solid var(--fh);border-radius:0 9px 9px 0}
@@ -498,14 +487,12 @@ table.g tr.sum td.tu{font-weight:700;color:var(--fg)}
 <div class="tbar" style="position:relative"><span class="tname">Unofficial TMF Fund Intel Dashboard</span><span class="tbr"><button class="modebtn" id="modebtn" type="button" aria-label="Switch to dark mode">☾</button><span class="winb"><button class="winq" id="aboutBtn" type="button" aria-label="About this dashboard" aria-expanded="false" aria-controls="aboutPop">i</button><button class="winq" id="glossBtn" type="button" aria-label="Glossary" aria-expanded="false" aria-controls="glossPop"><svg width="16" height="9" viewBox="0 0 13 7" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M1 0h5v1H1zM7 0h5v1H7zM0 1h1v5H0zM6 1h1v5H6zM12 1h1v5h-1zM2 2h3v1H2zM2 4h3v1H2zM8 2h3v1H8zM8 4h3v1H8zM1 6h5v1H1zM7 6h5v1H7z"/></svg></button><button class="winq" id="termBtn" type="button" aria-label="Bell results" aria-expanded="false" aria-controls="termPop"><svg width="12" height="12" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><path d="M5 0h1v1H5zM4 1h3v1H4zM3 2h5v3H3zM2 5h7v2H2zM1 7h9v1H1zM0 8h11v1H0zM4 10h3v1H4z"/></svg></button><button class="winq winterm" id="crtBtn" type="button" aria-label="Terminal theme: off" aria-pressed="false">&gt;_</button></span></span><div class="aboutpop" id="aboutPop" role="region" aria-label="About" hidden><b>About</b><p>Vibe coded by <a href="https://x.com/vv23_CT" target="_blank" rel="noopener">vv23</a> on a Smauggy Night. Original prompt by Muz (<a href="https://x.com/viper_moons" target="_blank" rel="noopener">@viper_moons</a>).</p><p class="note">Unofficial community research, not affiliated with The Mutual Fun. Not financial advice.</p></div><div class="aboutpop gpop" id="glossPop" role="region" aria-label="Glossary" hidden><b>Glossary</b><dl class="dl" id="gloss"></dl></div><div class="aboutpop tpop" id="termPop" role="region" aria-label="Bell results" hidden><pre id="termOut"></pre></div></div>
 <div class="tpk" id="tpk" role="region" aria-label="Token prices" hidden><div class="tpf" id="tpFix"></div><div class="tpr" id="tpRoll"><div class="tpt" id="tpTrk"></div></div></div>
 <nav class="fsw" aria-label="Choose a fund">
-<div class="fsw-l">Choose a fund</div>
 <div class="fsw-row" role="tablist" id="fsw"></div>
 </nav>
 <div class="scroll" id="scroll" tabindex="0" aria-label="Dashboard content">
 <header class="hd">
-<h1><button class="hdtog" id="fcTog" type="button" aria-expanded="true" aria-controls="fcard"><span>What each room is backing</span><i class="chev" aria-hidden="true">▾</i></button></h1>
+<h1>What each room is backing</h1>
 <div class="sub"><span id="wk">Week 2</span><span class="nxt" id="nxtWrap" hidden><span aria-hidden="true">·</span> <span id="nxt"></span></span></div>
-<div class="fcmini" id="fcMini" hidden></div>
 </header>
 <main class="body">
 <section class="fcard" id="fcard" aria-live="polite">
@@ -956,14 +943,6 @@ $('#ctX').addEventListener('click',()=>{CT_OPEN=false;drawCardTimes();$('#stChai
 WIDE.addEventListener&&WIDE.addEventListener('change',()=>{drawCardTimes();drawTkBox();drawNavBox();});
 addEventListener('resize',setVTH);
 
-/* fund card collapse (phones) */
-(()=>{const b=$('#fcTog'),app=$('#app');if(!b||!app)return;
- const set=c=>{app.dataset.fcc=c?'1':'0';b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',(c?'Show':'Hide')+' the fund card');window.fcMini&&window.fcMini();};
- let c=false; /* always starts open: it only collapses when you tap */
- window.fcMini=()=>{const m=$('#fcMini');if(!m)return;const on=app.dataset.fcc==='1';m.hidden=!on;if(on)m.textContent=($('#fcName').textContent||'')+' · '+($('#fcBacks').textContent||'');};
- set(c);try{const ob=new MutationObserver(()=>window.fcMini());['#fcName','#fcBacks'].forEach(s=>ob.observe($(s),{childList:true,characterData:true,subtree:true}));}catch(e){}
- b.addEventListener('click',()=>{if(WIDE.matches)return;c=!c;set(c);});
-})();
 /* price ticker */
 function drawTicker(){const box=$('#tpk');if(!box)return;
  const px=v=>v==null||!isFinite(v)?'—':v>=1000?'$'+v.toLocaleString(undefined,{maximumFractionDigits:0}):v>=1?'$'+v.toFixed(2):v>=0.01?'$'+v.toFixed(4):'$'+Number(v.toPrecision(3));
