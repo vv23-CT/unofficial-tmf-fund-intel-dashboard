@@ -570,6 +570,9 @@ table.g td.long{letter-spacing:-.4px}
 .stat .nw{white-space:nowrap}
 @media (max-width:349px){.fsw-row .fbtn{letter-spacing:-.01em;font-size:11.5px;padding-left:1px;padding-right:1px}.fsw-row .fbtn small{font-size:10px}}
 .sbar span span{flex:none;padding:0;border:0;white-space:inherit;overflow:visible;text-overflow:clip}
+/* popups: their parts never shrink, so a long popup scrolls instead of squeezing (and cutting off) its list */
+.view.vp>*,#app>.ct>*{flex-shrink:0}
+.view.vp,#app>.ct{-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style>
 <script>try{var t=localStorage.getItem('sfi-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head><body><div class="page">
