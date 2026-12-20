@@ -1121,5 +1121,24 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();
  .then(d=>(window.__NEWS__?Promise.resolve(window.__NEWS__):fetch('news.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)).then(N=>{d.tokennews=N&&N.tokens?N:null;return d;}))
  .then(main).catch(e=>{console.error(e);const p=document.createElement('p');p.className='fine';p.textContent='Could not load the latest data. Please refresh the page.';document.getElementById('app').prepend(p);});
 
+
+/* phones: scale the content under the fund buttons so it fills the screen height, never cut off and never scrolling */
+{const sc=document.getElementById('scroll'),WIDE=matchMedia('(min-width:900px)');let busy=false,raf=0,K=1;
+ const kids=()=>[...sc.children].filter(e=>!e.hidden&&!e.classList.contains('vp'));
+ const setK=k=>{K=k;kids().forEach(e=>{e.style.zoom=k===1?'':k;});};
+ const fits=()=>sc.scrollHeight<=sc.clientHeight+1&&sc.scrollWidth<=sc.clientWidth+1;
+ const fit=()=>{raf=0;if(busy)return;busy=true;try{
+   setK(1);if(WIDE.matches||!('zoom' in document.body.style))return;
+   if(!fits())return;let lo=1,hi=1.35;
+   for(let i=0;i<8;i++){const m=(lo+hi)/2;setK(m);if(fits())lo=m;else hi=m;}
+   let k=Math.floor(lo*100)/100;setK(k);
+   for(let i=0;i<12&&!fits()&&k>1;i++){k=Math.round((k-.01)*100)/100;setK(k);}
+  }finally{busy=false;}};
+ let t2=0;const later=()=>{if(busy)return;if(!raf)raf=requestAnimationFrame(fit);clearTimeout(t2);t2=setTimeout(()=>{if(!raf)raf=requestAnimationFrame(fit);},350);};
+ sc.addEventListener('load',later,true);
+ new MutationObserver(later).observe(sc,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+ addEventListener('resize',later);addEventListener('orientationchange',later);WIDE.addEventListener&&WIDE.addEventListener('change',later);
+ document.fonts&&document.fonts.ready.then(later);addEventListener('load',later);later();
+ window.__fitK=()=>K;}
 </script>
 </body></html>
