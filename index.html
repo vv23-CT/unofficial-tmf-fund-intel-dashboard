@@ -1016,19 +1016,22 @@ $('#tkCopy').addEventListener('click',async()=>{const t=shareText(),btn=$('#tkCo
 $('#tkX').addEventListener('click',()=>{TK_OPEN=false;drawTkBox();$('#stBackedBtn').focus();});
 $('#nvX').addEventListener('click',()=>{NV_OPEN=false;drawNavBox();$('#stNavBtn').focus();});
 /* on phones the three stat boxes open as centred popups over a dimmed page */
-{const bk=el('div','ctback');bk.id='ctBack';bk.hidden=true;document.body.append(bk);
+{const bk=el('div','ctback');bk.id='ctBack';bk.hidden=true;$('#app').append(bk);
  const BX=[['#ctBox','#ctX'],['#tkBox','#tkX'],['#navBox','#nvX']];let was=false;
  const vpEl=()=>VPOP?document.querySelector('.view[data-view="'+VPOP+'"]'):null;
  const sync=()=>{const open=BX.find(([b])=>!$(b).hidden),on=!WIDE.matches&&(!!open||!!VPOP);bk.hidden=!on;document.documentElement.classList.toggle('ctmodal',on);
   if(on&&!was)(open?$(open[1]):vpEl().querySelector('.vp-x')).focus();was=on;};
  /* phones: the section tabs open their section as a popup instead of below the card */
+ const vpHome=new Map();
+ const vpLift=x=>{if(!vpHome.has(x)){const m=document.createComment('vp');x.before(m);vpHome.set(x,m);}const app=$('#app');if(x.parentElement!==app)app.append(x);};
+ const vpDrop=()=>{vpHome.forEach((m,x)=>{if(m.parentNode)m.replaceWith(x);});vpHome.clear();};
  window.vpOpen=v=>{CT_OPEN=TK_OPEN=NV_OPEN=false;drawCardTimes();drawTkBox();drawNavBox();VPOP=v;VIEW=v;
-  $$('.view').forEach(x=>{const me=x.dataset.view===v;x.hidden=!me;x.classList.toggle('vp',me);x.setAttribute('role',me?'dialog':'region');});
+  vpDrop();$$('.view').forEach(x=>{const me=x.dataset.view===v;x.hidden=!me;x.classList.toggle('vp',me);x.setAttribute('role',me?'dialog':'region');if(me)vpLift(x);});
   $$('.vtab').forEach(x=>{x.setAttribute('aria-expanded',String(x.dataset.v===v));x.setAttribute('aria-selected',String(x.dataset.v===v));});was=false;sync();};
- const vpClose=()=>{const v=VPOP;if(!v)return;VPOP=null;$$('.view').forEach(x=>{x.hidden=true;x.classList.remove('vp');x.setAttribute('role','region');});
+ const vpClose=()=>{const v=VPOP;if(!v)return;VPOP=null;vpDrop();$$('.view').forEach(x=>{x.hidden=true;x.classList.remove('vp');x.setAttribute('role','region');});
   $$('.vtab').forEach(x=>{x.setAttribute('aria-expanded','false');x.setAttribute('aria-selected','false');});sync();const t=document.querySelector('.vtab[data-v="'+v+'"]');t&&t.focus();};
  $$('.vp-x').forEach(b=>b.addEventListener('click',vpClose));
- const lay=()=>{if(WIDE.matches){VPOP=null;$$('.view').forEach(x=>{x.classList.remove('vp');x.setAttribute('role','region');x.hidden=x.dataset.view!==VIEW;});$$('.vtab').forEach(x=>{x.removeAttribute('aria-expanded');x.setAttribute('aria-selected',String(x.dataset.v===VIEW));});}
+ const lay=()=>{if(WIDE.matches){VPOP=null;vpDrop();$$('.view').forEach(x=>{x.classList.remove('vp');x.setAttribute('role','region');x.hidden=x.dataset.view!==VIEW;});$$('.vtab').forEach(x=>{x.removeAttribute('aria-expanded');x.setAttribute('aria-selected',String(x.dataset.v===VIEW));});}
   else if(!VPOP){$$('.view').forEach(x=>x.hidden=true);$$('.vtab').forEach(x=>{x.setAttribute('aria-expanded','false');x.setAttribute('aria-selected','false');});}sync();};
  WIDE.addEventListener&&WIDE.addEventListener('change',lay);lay();
  const wrap=f=>function(){const r=f.apply(this,arguments);sync();return r;};
