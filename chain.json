@@ -1,22 +1,22 @@
 {
- "asof_utc": "2026-12-30T09:58:21Z",
- "block": 149701984,
+ "asof_utc": "2026-12-30T10:28:14Z",
+ "block": 149715727,
  "epoch": 10,
  "closes_utc": "2027-01-01T20:00:00.000Z",
  "week_start_block": 146592710,
- "card_times_block": 149701984,
+ "card_times_block": 149715727,
  "source": "Robinhood Chain (public RPC): Ballot cards and chairsVoted; DividendOffice enrolledCount and votingWeight; fund desk navInWeth and bookOf; price desk priceInWeth",
  "url": "https://robinhoodchain.blockscout.com/address/0xa1de85247d30eb67c83d010f9240ae81a8d744fe",
  "ballot": "0xa1de85247d30eb67c83d010f9240ae81a8d744fe",
  "dividend_office": "0xf658b4abdafc6c8d652742d563e9d9ab8b454475",
  "desk": "0xca50244f9135ed70add8d3cbd50ef6f6a76ba654",
  "method": "Backed = more than half of chair weight put something on the token; share = chair-weighted average of all cards; holdings = each token on the fund book (bookOf) x price desk price, capped at 20 x the per-Friday limit (Prospectus); $TMF = fund value less WETH and the other tokens; $TMF held = $TMF value / fund value.",
- "cards_read": 104,
+ "cards_read": 107,
  "cards_undecoded": 1,
  "prices": {
   "COIN": 0.0618984,
   "MSTR": 0.04061,
-  "META": 0.455727,
+  "META": 0.455864,
   "SGOV": 0.0655551,
   "GOOGL": 0.181479,
   "QQQ": 0.430866,
@@ -24,20 +24,20 @@
   "GLD": 0.207854,
   "TSLA": 0.244894,
   "RDDT": 0.0685312,
-  "STONKBROKER": 0.00000147224,
+  "STONKBROKER": 0.0000014808,
   "MANCER": 1.94268e-7,
   "DERP": 8.13355e-9,
   "APE": 0.0000341726,
-  "PONS": 0.0000772529,
-  "CASHCAT": 0.0000286752,
+  "PONS": 0.0000770215,
+  "CASHCAT": 0.0000284098,
   "USDG": 0.000635604,
-  "AI": 0.0000171699,
-  "VIRTUAL": 0.000192913
+  "AI": 0.0000171854,
+  "VIRTUAL": 0.000192662
  },
  "depth": {
   "COIN": 5.057,
   "MSTR": 8.367,
-  "META": 1.524,
+  "META": 1.676,
   "SGOV": 0.0006317,
   "GOOGL": 0.08119,
   "QQQ": 0.84,
@@ -45,26 +45,26 @@
   "GLD": 0.3629,
   "TSLA": 0.3817,
   "RDDT": 0.1158,
-  "STONKBROKER": 0.01277,
+  "STONKBROKER": 0.0157,
   "MANCER": 0.1321,
   "DERP": 0.004509,
   "APE": 0.000001325,
-  "PONS": 1.141,
-  "CASHCAT": 3.178,
+  "PONS": 1.139,
+  "CASHCAT": 3.134,
   "USDG": 3.004,
-  "AI": 0.1657,
-  "VIRTUAL": 1.965
+  "AI": 0.1658,
+  "VIRTUAL": 1.964
  },
  "market": {
   "eth_usd": 1573.31,
   "source": "TMF price desk (ETH valued in USDG)",
   "url": "https://robinhoodchain.blockscout.com/address/0x5607336c73553edc65176f2256686b69e787ca0f",
-  "asof_utc": "2026-12-30T09:58:19Z"
+  "asof_utc": "2026-12-30T10:28:12Z"
  },
  "usd": {
   "COIN": 97.385,
   "MSTR": 63.892,
-  "META": 717,
+  "META": 717.22,
   "SGOV": 103.14,
   "GOOGL": 285.52,
   "QQQ": 677.89,
@@ -72,23 +72,23 @@
   "GLD": 327.02,
   "TSLA": 385.29,
   "RDDT": 107.82,
-  "STONKBROKER": 0.0023163,
+  "STONKBROKER": 0.0023298,
   "MANCER": 0.00030564,
   "DERP": 0.000012797,
   "APE": 0.053764,
-  "PONS": 0.12154,
-  "CASHCAT": 0.045115,
+  "PONS": 0.12118,
+  "CASHCAT": 0.044697,
   "USDG": 1,
-  "AI": 0.027014,
-  "VIRTUAL": 0.30351
+  "AI": 0.027038,
+  "VIRTUAL": 0.30312
  },
  "fdv": {
-  "STONKBROKER": 5471063,
+  "STONKBROKER": 5502950,
   "MANCER": 764100,
   "DERP": 56870,
-  "PONS": 121540000,
-  "CASHCAT": 45115000,
-  "AI": 26746950
+  "PONS": 121180000,
+  "CASHCAT": 44697000,
+  "AI": 26770712
  },
  "dex": {
   "TMF": {
@@ -103,12 +103,12 @@
    "first_pool_utc": "2026-10-26T20:39:15Z"
   },
   "STONKBROKER": {
-   "price_usd": 0.002319,
-   "change_24h": -3.06,
-   "volume_24h": 29036,
-   "liquidity_usd": 937595,
-   "market_cap": 5475484,
-   "fdv": 5475484,
+   "price_usd": 0.002314,
+   "change_24h": -3.29,
+   "volume_24h": 29355,
+   "liquidity_usd": 934915,
+   "market_cap": 5462697,
+   "fdv": 5462697,
    "pools": 1,
    "url": "https://dexscreener.com/robinhood/0xd33c8fd38b06e989cdbd4dffdefab71c4bdd415b24964c8d69e38ff35b068f92",
    "first_pool_utc": "2026-07-18T03:50:03Z"
@@ -136,45 +136,45 @@
    "first_pool_utc": "2026-07-29T02:26:10Z"
   },
   "PONS": {
-   "price_usd": 0.122,
-   "change_24h": 3.8,
-   "volume_24h": 102337,
-   "liquidity_usd": 1303722,
-   "market_cap": 81123537,
-   "fdv": 81123537,
+   "price_usd": 0.1219,
+   "change_24h": 3.91,
+   "volume_24h": 101697,
+   "liquidity_usd": 1304034,
+   "market_cap": 81099800,
+   "fdv": 81099800,
    "pools": 1,
    "url": "https://dexscreener.com/robinhood/0x10cc6bd38112cac182db90b6a71d8bb5939526ba",
    "first_pool_utc": "2026-07-13T20:42:21Z"
   },
   "CASHCAT": {
-   "price_usd": 0.04446,
-   "change_24h": -4.07,
-   "volume_24h": 19240,
-   "liquidity_usd": 792785,
-   "market_cap": 43903500,
-   "fdv": 43903500,
+   "price_usd": 0.04479,
+   "change_24h": -3.37,
+   "volume_24h": 20726,
+   "liquidity_usd": 796308,
+   "market_cap": 44225330,
+   "fdv": 44225330,
    "pools": 1,
    "url": "https://dexscreener.com/robinhood/0xa70fc67c9f69da90b63a0e4c05d229954574e313",
    "first_pool_utc": "2026-06-18T20:01:25Z"
   },
   "AI": {
-   "price_usd": 0.02705,
-   "change_24h": 6.23,
-   "volume_24h": 14994,
-   "liquidity_usd": 61764,
-   "market_cap": 26733940,
-   "fdv": 26733940,
+   "price_usd": 0.02706,
+   "change_24h": 6.25,
+   "volume_24h": 14131,
+   "liquidity_usd": 61768,
+   "market_cap": 26738508,
+   "fdv": 26738508,
    "pools": 1,
    "url": "https://dexscreener.com/robinhood/0xc4a21f9d6485fc5893dd4a491b320a83daf4da1d",
    "first_pool_utc": "2026-07-22T16:37:33Z"
   },
   "VIRTUAL": {
-   "price_usd": 0.3028,
-   "change_24h": -2.27,
-   "volume_24h": 570197,
-   "liquidity_usd": 152918,
-   "market_cap": 199406832,
-   "fdv": 2227617,
+   "price_usd": 0.3033,
+   "change_24h": -1.96,
+   "volume_24h": 559156,
+   "liquidity_usd": 153083,
+   "market_cap": 199707032,
+   "fdv": 2230971,
    "pools": 1,
    "url": "https://dexscreener.com/robinhood/0x9cc8c4f6118419a27f113723f1dea646685be55f",
    "first_pool_utc": "2026-07-04T08:50:36Z"
@@ -191,7 +191,7 @@
   "pools": 1,
   "url": "https://dexscreener.com/robinhood/0xe71058168390371d86a9d98d73acad4758a8c06e",
   "first_pool_utc": "2026-10-26T20:39:15Z",
-  "asof_utc": "2026-12-30T09:58:24Z"
+  "asof_utc": "2026-12-30T10:28:20Z"
  },
  "token_facts": {
   "STONKBROKER": {
@@ -206,7 +206,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-07-18T03:50:03Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "MANCER": {
    "has": {
@@ -220,7 +220,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-08-07T00:37:17Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "DERP": {
    "has": {
@@ -234,7 +234,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-07-29T02:26:10Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "APE": {
    "has": {
@@ -248,7 +248,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": null,
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "PONS": {
    "has": {
@@ -262,7 +262,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-07-13T20:42:21Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "CASHCAT": {
    "has": {
@@ -276,7 +276,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-06-18T20:01:25Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:13Z"
   },
   "AI": {
    "has": {
@@ -290,7 +290,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": true,
    "first_pool_utc": "2026-07-22T16:37:33Z",
-   "asof_utc": "2026-12-30T09:58:20Z"
+   "asof_utc": "2026-12-30T10:28:14Z"
   },
   "VIRTUAL": {
    "has": {
@@ -304,7 +304,7 @@
    "upgradeable_proxy": false,
    "minimal_clone": false,
    "first_pool_utc": "2026-07-04T08:50:36Z",
-   "asof_utc": "2026-12-30T09:58:21Z"
+   "asof_utc": "2026-12-30T10:28:14Z"
   }
  },
  "token_names": {
@@ -344,8 +344,8 @@
    "d7": 0.0287
   },
   "META": {
-   "h24": -0.0158,
-   "d7": -0.022
+   "h24": -0.0155,
+   "d7": -0.0217
   },
   "SGOV": {
    "h24": 0.0148,
@@ -376,8 +376,8 @@
    "d7": -0.0506
   },
   "STONKBROKER": {
-   "h24": -0.0474,
-   "d7": -0.1377
+   "h24": -0.0419,
+   "d7": -0.1327
   },
   "MANCER": {
    "h24": -0.028,
@@ -392,24 +392,24 @@
    "d7": 0.1828
   },
   "PONS": {
-   "h24": 0.028,
-   "d7": -0.0614
+   "h24": 0.0249,
+   "d7": -0.0642
   },
   "CASHCAT": {
-   "h24": -0.0296,
-   "d7": -0.0199
+   "h24": -0.0386,
+   "d7": -0.029
   },
   "USDG": {
    "h24": 0,
    "d7": 0
   },
   "AI": {
-   "h24": 0.0589,
-   "d7": -0.26
+   "h24": 0.0598,
+   "d7": -0.2593
   },
   "VIRTUAL": {
-   "h24": -0.022,
-   "d7": 0.0155
+   "h24": -0.0232,
+   "d7": 0.0142
   }
  },
  "price_hist": [
@@ -5385,7 +5385,7 @@
      "GLD": 6,
      "TSLA": 6,
      "RDDT": 19,
-     "STONKBROKER": 167,
+     "STONKBROKER": 136,
      "MANCER": 17,
      "DERP": 473,
      "APE": 1609232,
@@ -5449,7 +5449,7 @@
      }
     },
     {
-     "asof_utc": "2026-12-30T09:58:21Z",
+     "asof_utc": "2026-12-30T10:28:14Z",
      "chairs": 40,
      "tmf_held": 0.2351,
      "backs": {
@@ -5490,8 +5490,8 @@
    "enrolled_weight": 49152,
    "room": {
     "chairs": 54,
-    "tmf_held": 0.284,
-    "room_weth": 0.1817,
+    "tmf_held": 0.2818,
+    "room_weth": 0.1839,
     "room_tokens": {
      "NVDA": 0.0964,
      "GLD": 0.0948,
@@ -5567,12 +5567,12 @@
      "AI": 14,
      "VIRTUAL": 13
     },
-    "nav_weth": 7.5593,
+    "nav_weth": 7.6178,
     "holdings": [
      {
       "token": "TMF",
       "units": 29707335.8,
-      "weth": 2.146473
+      "weth": 2.146383
      },
      {
       "token": "WETH",
@@ -5592,8 +5592,8 @@
      {
       "token": "STONKBROKER",
       "units": 619361.014,
-      "weth": 0.2554,
-      "capped_from": 0.911848
+      "weth": 0.314,
+      "capped_from": 0.91715
      },
      {
       "token": "APE",
@@ -5605,17 +5605,17 @@
      "COIN": 1,
      "MSTR": 1,
      "META": 2,
-     "SGOV": 2992,
+     "SGOV": 3015,
      "GOOGL": 24,
      "QQQ": 3,
      "NVDA": 1,
      "GLD": 6,
      "TSLA": 5,
      "RDDT": 17,
-     "STONKBROKER": 148,
+     "STONKBROKER": 122,
      "MANCER": 15,
-     "DERP": 420,
-     "APE": 1426288,
+     "DERP": 423,
+     "APE": 1437328,
      "PONS": 2,
      "CASHCAT": 1,
      "USDG": 1,
@@ -5686,9 +5686,9 @@
      }
     },
     {
-     "asof_utc": "2026-12-30T09:58:21Z",
+     "asof_utc": "2026-12-30T10:28:14Z",
      "chairs": 54,
-     "tmf_held": 0.284,
+     "tmf_held": 0.2818,
      "backs": {
       "NVDA": 0.0964,
       "GLD": 0.0948,
@@ -5717,14 +5717,14 @@
   },
   "smaug": {
    "enrolled": 359,
-   "voted": 35,
+   "voted": 36,
    "enrolled_weight": 48470,
    "room": {
-    "chairs": 34,
+    "chairs": 35,
     "tmf_held": 0.2137,
-    "room_weth": 0.5807,
+    "room_weth": 0.577,
     "room_tokens": {
-     "QQQ": 0.2056
+     "QQQ": 0.2093
     },
     "status": {
      "COIN": "no_cards",
@@ -5748,65 +5748,65 @@
      "VIRTUAL": "no_cards"
     },
     "support": {
-     "MSTR": 0.0681,
-     "META": 0.0685,
-     "GOOGL": 0.0685,
-     "QQQ": 0.9401,
-     "NVDA": 0.0634,
-     "GLD": 0.1486,
-     "TSLA": 0.0634,
-     "STONKBROKER": 0.2228,
-     "MANCER": 0.0945,
-     "DERP": 0.0257,
-     "APE": 0.0257,
-     "CASHCAT": 0.0945,
-     "USDG": 0.0428
+     "MSTR": 0.0624,
+     "META": 0.0627,
+     "GOOGL": 0.1475,
+     "QQQ": 0.9452,
+     "NVDA": 0.058,
+     "GLD": 0.2208,
+     "TSLA": 0.058,
+     "STONKBROKER": 0.2039,
+     "MANCER": 0.0865,
+     "DERP": 0.0235,
+     "APE": 0.1083,
+     "CASHCAT": 0.0865,
+     "USDG": 0.0392
     },
     "avg_card": {
-     "MSTR": 0.017,
-     "META": 0.0171,
-     "GOOGL": 0.0048,
-     "QQQ": 0.2056,
-     "NVDA": 0.0075,
-     "GLD": 0.0336,
-     "TSLA": 0.0158,
-     "STONKBROKER": 0.0368,
-     "MANCER": 0.0047,
-     "DERP": 0.0026,
-     "APE": 0.0064,
-     "CASHCAT": 0.0047,
-     "USDG": 0.0021
+     "MSTR": 0.0156,
+     "META": 0.0157,
+     "GOOGL": 0.0086,
+     "QQQ": 0.2093,
+     "NVDA": 0.0069,
+     "GLD": 0.035,
+     "TSLA": 0.0145,
+     "STONKBROKER": 0.0337,
+     "MANCER": 0.0043,
+     "DERP": 0.0023,
+     "APE": 0.0101,
+     "CASHCAT": 0.0043,
+     "USDG": 0.002
     },
     "chairs_for": {
      "MSTR": 2,
      "META": 4,
-     "GOOGL": 2,
-     "QQQ": 31,
+     "GOOGL": 3,
+     "QQQ": 32,
      "NVDA": 2,
-     "GLD": 4,
+     "GLD": 5,
      "TSLA": 2,
      "STONKBROKER": 7,
      "MANCER": 1,
      "DERP": 1,
-     "APE": 1,
+     "APE": 2,
      "CASHCAT": 1,
      "USDG": 1
     },
-    "voted_weight": 6076,
+    "voted_weight": 6639,
     "flip_min": {
      "COIN": 11,
      "MSTR": 9,
      "META": 9,
      "SGOV": 11,
-     "GOOGL": 9,
+     "GOOGL": 8,
      "NVDA": 9,
-     "GLD": 7,
+     "GLD": 6,
      "TSLA": 9,
      "RDDT": 11,
      "STONKBROKER": 6,
      "MANCER": 10,
      "DERP": 10,
-     "APE": 10,
+     "APE": 9,
      "PONS": 11,
      "CASHCAT": 10,
      "USDG": 10,
@@ -5842,7 +5842,7 @@
      "GLD": 6,
      "TSLA": 6,
      "RDDT": 19,
-     "STONKBROKER": 171,
+     "STONKBROKER": 139,
      "MANCER": 17,
      "DERP": 483,
      "APE": 1641423,
@@ -5852,7 +5852,7 @@
      "AI": 14,
      "VIRTUAL": 2
     },
-    "note": "cards read 34, contract count 35"
+    "note": "cards read 35, contract count 36"
    },
    "history": [
     {
@@ -5921,11 +5921,11 @@
      }
     },
     {
-     "asof_utc": "2026-12-30T09:58:21Z",
-     "chairs": 34,
+     "asof_utc": "2026-12-30T10:28:14Z",
+     "chairs": 35,
      "tmf_held": 0.2137,
      "backs": {
-      "QQQ": 0.2056
+      "QQQ": 0.2093
      }
     }
    ],
@@ -5951,20 +5951,21 @@
     "2026-12-29T19:30": 2,
     "2026-12-29T23:00": 1,
     "2026-12-30T06:00": 2,
-    "2026-12-30T07:00": 1
+    "2026-12-30T07:00": 1,
+    "2026-12-30T10:00": 1
    }
   },
   "midas": {
    "enrolled": 263,
-   "voted": 29,
+   "voted": 31,
    "enrolled_weight": 40962,
    "room": {
-    "chairs": 29,
-    "tmf_held": 0.2194,
-    "room_weth": 0.6141,
+    "chairs": 31,
+    "tmf_held": 0.2178,
+    "room_weth": 0.617,
     "room_tokens": {
-     "QQQ": 0.1143,
-     "STONKBROKER": 0.0522
+     "QQQ": 0.1127,
+     "STONKBROKER": 0.0525
     },
     "status": {
      "COIN": "no_cards",
@@ -5988,76 +5989,76 @@
      "VIRTUAL": "vetoed"
     },
     "support": {
-     "MSTR": 0.1051,
-     "META": 0.1442,
-     "SGOV": 0.0856,
-     "QQQ": 0.8968,
-     "NVDA": 0.227,
-     "GLD": 0.2856,
-     "TSLA": 0.2075,
-     "RDDT": 0.0856,
-     "STONKBROKER": 0.6942,
-     "APE": 0.1639,
-     "PONS": 0.0391,
-     "USDG": 0.0856,
-     "VIRTUAL": 0.0391
+     "MSTR": 0.2022,
+     "META": 0.1285,
+     "SGOV": 0.0763,
+     "QQQ": 0.908,
+     "NVDA": 0.2023,
+     "GLD": 0.3631,
+     "TSLA": 0.2935,
+     "RDDT": 0.0763,
+     "STONKBROKER": 0.7274,
+     "APE": 0.2546,
+     "PONS": 0.0349,
+     "USDG": 0.0763,
+     "VIRTUAL": 0.0349
     },
     "avg_card": {
-     "MSTR": 0.0106,
-     "META": 0.0109,
-     "SGOV": 0.006,
-     "QQQ": 0.1143,
-     "NVDA": 0.0283,
-     "GLD": 0.056,
-     "TSLA": 0.028,
-     "RDDT": 0.006,
-     "STONKBROKER": 0.0522,
-     "APE": 0.0119,
-     "PONS": 0.002,
-     "USDG": 0.006,
-     "VIRTUAL": 0.002
+     "MSTR": 0.0149,
+     "META": 0.0097,
+     "SGOV": 0.0053,
+     "QQQ": 0.1127,
+     "NVDA": 0.0252,
+     "GLD": 0.0553,
+     "TSLA": 0.0303,
+     "RDDT": 0.0053,
+     "STONKBROKER": 0.0525,
+     "APE": 0.016,
+     "PONS": 0.0017,
+     "USDG": 0.0053,
+     "VIRTUAL": 0.0017
     },
     "chairs_for": {
-     "MSTR": 2,
+     "MSTR": 4,
      "META": 3,
      "SGOV": 1,
-     "QQQ": 26,
+     "QQQ": 28,
      "NVDA": 5,
-     "GLD": 7,
-     "TSLA": 4,
+     "GLD": 9,
+     "TSLA": 6,
      "RDDT": 1,
-     "STONKBROKER": 20,
-     "APE": 3,
+     "STONKBROKER": 22,
+     "APE": 5,
      "PONS": 1,
      "USDG": 1,
      "VIRTUAL": 1
     },
-    "voted_weight": 5340,
+    "voted_weight": 5990,
     "flip_min": {
      "COIN": 9,
-     "MSTR": 7,
-     "META": 6,
+     "MSTR": 6,
+     "META": 7,
      "SGOV": 8,
      "GOOGL": 9,
      "NVDA": 5,
-     "GLD": 3,
-     "TSLA": 5,
+     "GLD": 2,
+     "TSLA": 4,
      "RDDT": 8,
      "MANCER": 9,
      "DERP": 9,
-     "APE": 6,
+     "APE": 4,
      "PONS": 8,
      "CASHCAT": 9,
      "USDG": 8,
      "AI": 9,
      "VIRTUAL": 8
     },
-    "nav_weth": 7.8147,
+    "nav_weth": 7.8732,
     "holdings": [
      {
       "token": "TMF",
       "units": 23730252.2,
-      "weth": 1.714607
+      "weth": 1.714517
      },
      {
       "token": "WETH",
@@ -6072,30 +6073,30 @@
      {
       "token": "STONKBROKER",
       "units": 243678.122,
-      "weth": 0.2554,
-      "capped_from": 0.358753
+      "weth": 0.314,
+      "capped_from": 0.360839
      }
     ],
     "fills": {
      "COIN": 1,
      "MSTR": 1,
      "META": 2,
-     "SGOV": 3093,
+     "SGOV": 3116,
      "GOOGL": 25,
      "QQQ": 3,
      "NVDA": 1,
      "GLD": 6,
      "TSLA": 6,
      "RDDT": 17,
-     "STONKBROKER": 153,
+     "STONKBROKER": 126,
      "MANCER": 15,
-     "DERP": 434,
-     "APE": 1474479,
+     "DERP": 437,
+     "APE": 1485518,
      "PONS": 2,
      "CASHCAT": 1,
      "USDG": 1,
      "AI": 12,
-     "VIRTUAL": 1
+     "VIRTUAL": 2
     }
    },
    "history": [
@@ -6151,12 +6152,12 @@
      }
     },
     {
-     "asof_utc": "2026-12-30T09:58:21Z",
-     "chairs": 29,
-     "tmf_held": 0.2194,
+     "asof_utc": "2026-12-30T10:28:14Z",
+     "chairs": 31,
+     "tmf_held": 0.2178,
      "backs": {
-      "QQQ": 0.1143,
-      "STONKBROKER": 0.0522
+      "QQQ": 0.1127,
+      "STONKBROKER": 0.0525
      }
     }
    ],
@@ -6181,26 +6182,29 @@
     "2026-12-29T19:30": 1,
     "2026-12-29T23:30": 1,
     "2026-12-30T06:00": 2,
-    "2026-12-30T09:30": 1
+    "2026-12-30T09:30": 1,
+    "2026-12-30T10:00": 2
    }
   },
   "vladd": {
    "enrolled": 342,
-   "voted": 30,
+   "voted": 33,
    "enrolled_weight": 64214,
    "room": {
-    "chairs": 30,
+    "chairs": 33,
     "tmf_held": 0.305,
-    "room_weth": 0.695,
-    "room_tokens": {},
+    "room_weth": 0.6213,
+    "room_tokens": {
+     "NVDA": 0.0737
+    },
     "status": {
      "COIN": "no_cards",
      "MSTR": "no_cards",
      "META": "vetoed",
-     "SGOV": "no_cards",
+     "SGOV": "vetoed",
      "GOOGL": "vetoed",
      "QQQ": "vetoed",
-     "NVDA": "vetoed",
+     "NVDA": "backed",
      "GLD": "vetoed",
      "TSLA": "vetoed",
      "RDDT": "no_cards",
@@ -6215,36 +6219,39 @@
      "VIRTUAL": "no_cards"
     },
     "support": {
-     "META": 0.0502,
-     "GOOGL": 0.084,
-     "QQQ": 0.0675,
-     "NVDA": 0.4381,
-     "GLD": 0.2192,
-     "TSLA": 0.1144,
-     "STONKBROKER": 0.3202,
-     "MANCER": 0.1394,
-     "APE": 0.0338,
-     "USDG": 0.0554,
-     "AI": 0.0338
+     "META": 0.0426,
+     "SGOV": 0.1511,
+     "GOOGL": 0.2224,
+     "QQQ": 0.0573,
+     "NVDA": 0.523,
+     "GLD": 0.1861,
+     "TSLA": 0.0971,
+     "STONKBROKER": 0.2718,
+     "MANCER": 0.1183,
+     "APE": 0.0287,
+     "USDG": 0.047,
+     "AI": 0.0287
     },
     "avg_card": {
-     "META": 0.0126,
-     "GOOGL": 0.021,
-     "QQQ": 0.0118,
-     "NVDA": 0.069,
-     "GLD": 0.0329,
-     "TSLA": 0.007,
-     "STONKBROKER": 0.0491,
-     "MANCER": 0.0176,
-     "APE": 0.0034,
-     "USDG": 0.0055,
-     "AI": 0.0017
+     "META": 0.0107,
+     "SGOV": 0.0076,
+     "GOOGL": 0.0329,
+     "QQQ": 0.01,
+     "NVDA": 0.0737,
+     "GLD": 0.0279,
+     "TSLA": 0.0059,
+     "STONKBROKER": 0.0416,
+     "MANCER": 0.015,
+     "APE": 0.0029,
+     "USDG": 0.0047,
+     "AI": 0.0014
     },
     "chairs_for": {
      "META": 3,
-     "GOOGL": 4,
+     "SGOV": 3,
+     "GOOGL": 7,
      "QQQ": 2,
-     "NVDA": 10,
+     "NVDA": 13,
      "GLD": 6,
      "TSLA": 3,
      "STONKBROKER": 7,
@@ -6253,27 +6260,26 @@
      "USDG": 1,
      "AI": 1
     },
-    "voted_weight": 6190,
+    "voted_weight": 7292,
     "flip_min": {
-     "COIN": 9,
-     "MSTR": 9,
-     "META": 8,
-     "SGOV": 9,
-     "GOOGL": 7,
-     "QQQ": 7,
-     "NVDA": 1,
-     "GLD": 4,
+     "COIN": 10,
+     "MSTR": 10,
+     "META": 9,
+     "SGOV": 7,
+     "GOOGL": 5,
+     "QQQ": 8,
+     "GLD": 5,
      "TSLA": 7,
-     "RDDT": 9,
-     "STONKBROKER": 3,
-     "MANCER": 6,
-     "DERP": 9,
-     "APE": 8,
-     "PONS": 9,
-     "CASHCAT": 9,
-     "USDG": 8,
-     "AI": 8,
-     "VIRTUAL": 9
+     "RDDT": 10,
+     "STONKBROKER": 4,
+     "MANCER": 7,
+     "DERP": 10,
+     "APE": 9,
+     "PONS": 10,
+     "CASHCAT": 10,
+     "USDG": 9,
+     "AI": 9,
+     "VIRTUAL": 10
     },
     "nav_weth": 9.1914,
     "holdings": [
@@ -6299,7 +6305,7 @@
      "GLD": 7,
      "TSLA": 7,
      "RDDT": 20,
-     "STONKBROKER": 180,
+     "STONKBROKER": 147,
      "MANCER": 18,
      "DERP": 510,
      "APE": 1734228,
@@ -6364,6 +6370,14 @@
      "chairs": 30,
      "tmf_held": 0.305,
      "backs": {}
+    },
+    {
+     "asof_utc": "2026-12-30T10:28:14Z",
+     "chairs": 33,
+     "tmf_held": 0.305,
+     "backs": {
+      "NVDA": 0.0737
+     }
     }
    ],
    "card_times": {
@@ -6382,7 +6396,8 @@
     "2026-12-29T02:00": 1,
     "2026-12-29T03:00": 1,
     "2026-12-29T19:30": 1,
-    "2026-12-30T06:00": 6
+    "2026-12-30T06:00": 6,
+    "2026-12-30T10:00": 3
    }
   }
  },
